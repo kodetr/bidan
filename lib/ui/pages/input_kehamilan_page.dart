@@ -78,7 +78,7 @@ class _InputKehamilanPageState extends State<InputKehamilanPage> {
         title: const Text('INPUT KEHAMILAN'),
         leading: IconButton(
           onPressed: () {
-            Navigator.pushNamed(context, '/input-pasien');
+            Navigator.pushNamed(context, '/input-kehamilan');
           },
           icon: Icon(
             Icons.arrow_back,
@@ -441,7 +441,7 @@ class _InputKehamilanPageState extends State<InputKehamilanPage> {
                         height: 16,
                       ),
                       CustomFormField(
-                        title: 'BB Sebelum Hamil',
+                        title: 'BB Sebelum Hamil (kg)',
                         controller: bbSebelumHamilController,
                         inputType: TextInputType.number,
                         onChanged: (value) async {
@@ -465,7 +465,7 @@ class _InputKehamilanPageState extends State<InputKehamilanPage> {
                         height: 16,
                       ),
                       CustomFormField(
-                        title: 'TB',
+                        title: 'TB (cm)',
                         controller: tBController,
                         inputType: TextInputType.number,
                         onChanged: (value) async {
@@ -532,7 +532,8 @@ class _InputKehamilanPageState extends State<InputKehamilanPage> {
                       CustomFillButton(
                         title: 'Continue',
                         onPressed: () {
-                          Navigator.pushNamed(context, "/input-kehamilan");
+                          Navigator.pushNamed(
+                              context, "/input-formulir-pemantauan");
 
                           // if (kategori.isEmpty &&
                           //     tanggalControl.text.isEmpty &&

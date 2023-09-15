@@ -1,4 +1,5 @@
 import 'package:bidan/shared/theme.dart';
+import 'package:bidan/ui/pages/input_formulir_pemantauan_page.dart';
 import 'package:bidan/ui/pages/input_kehamilan_page.dart';
 import 'package:bidan/ui/pages/input_pasien_page.dart';
 import 'package:bidan/ui/pages/menu_page.dart';
@@ -36,6 +37,8 @@ class MyApp extends StatelessWidget {
         // '/menu': (context) => const MenuPage(),
         '/input-pasien': (context) => const InputPasienPage(),
         '/input-kehamilan': (context) => const InputKehamilanPage(),
+        '/input-formulir-pemantauan': (context) =>
+            const InputFormulirPemantauanPage(),
       },
     );
   }
