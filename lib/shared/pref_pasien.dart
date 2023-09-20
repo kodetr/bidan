@@ -160,4 +160,23 @@ class PrefPasien {
     final SharedPreferences pref = await SharedPreferences.getInstance();
     return pref.getString('rhesus') ?? '+';
   }
+
+  static clearAll() async {
+    saveNomorRekamMedis('');
+    saveNomorKartuKeluarga('');
+    saveNomorKTPNIK('');
+    saveNamaIbu('');
+    saveNoHPNoWa('');
+    saveDomisili('');
+    saveProvinsi('');
+    saveKabupaten('');
+    saveKecamatan('');
+    saveDesa('');
+    saveAlamat('');
+    saveBPJS('');
+    saveNamaSuami('');
+    saveNoHPWASuami('');
+    saveGolonganDarah('');
+    saveRhesus('+');
+  }
 }
