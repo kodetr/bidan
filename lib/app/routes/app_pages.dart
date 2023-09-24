@@ -6,6 +6,10 @@ import 'package:bidan/app/modules/pasien/bindings/pasien_binding.dart';
 import 'package:bidan/app/modules/pasien/bindings/pasien_list_binding.dart';
 import 'package:bidan/app/modules/pasien/views/pasien_list_view.dart';
 import 'package:bidan/app/modules/pasien/views/pasien_view.dart';
+import 'package:bidan/app/modules/pemantauan/bindings/pemantauan_binding.dart';
+import 'package:bidan/app/modules/pemantauan/views/pemantauan_view.dart';
+import 'package:bidan/app/modules/persalinan/bindings/persalinan_binding.dart';
+import 'package:bidan/app/modules/persalinan/views/persalinan_view.dart';
 import 'package:get/get.dart';
 import '../modules/home/bindings/home_binding.dart';
 import '../modules/home/views/home_view.dart';
@@ -42,6 +46,16 @@ class AppPages {
       name: _Paths.KEHAMILANLIST,
       page: () => KehamilanListView(),
       binding: KehamilanListBinding(),
+    ),
+    GetPage(
+      name: _Paths.PEMANTAUAN,
+      page: () => PemantauanView(),
+      binding: PemantauanBinding(),
+    ),
+    GetPage(
+      name: _Paths.PERSALINAN,
+      page: () => PersalinanView(),
+      binding: PersalinanBinding(),
     ),
   ];
 }
