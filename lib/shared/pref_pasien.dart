@@ -1,14 +1,15 @@
+import 'package:bidan/shared/randomid.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class PrefPasien {
-  static saveNomorRekamMedis(String input) async {
+  static saveNomorRekamMedis(int input) async {
     final SharedPreferences pref = await SharedPreferences.getInstance();
-    pref.setString('nomorRekamMedis', input);
+    pref.setInt('nomorRekamMedis', input);
   }
 
   static readNomorRekamMedis() async {
     final SharedPreferences pref = await SharedPreferences.getInstance();
-    return pref.getString('nomorRekamMedis') ?? '';
+    return pref.getInt('nomorRekamMedis') ?? RandomId.random();
   }
 
   static saveNomorKartuKeluarga(String input) async {
@@ -162,7 +163,7 @@ class PrefPasien {
   }
 
   static clearAll() async {
-    saveNomorRekamMedis('');
+    saveNomorRekamMedis(RandomId.random());
     saveNomorKartuKeluarga('');
     saveNomorKTPNIK('');
     saveNamaIbu('');
@@ -178,5 +179,15 @@ class PrefPasien {
     saveNoHPWASuami('');
     saveGolonganDarah('');
     saveRhesus('+');
+  }
+
+  static saveIDPasien(int input) async {
+    final SharedPreferences pref = await SharedPreferences.getInstance();
+    pref.setInt('idPasien', input);
+  }
+
+  static readIDPasien() async {
+    final SharedPreferences pref = await SharedPreferences.getInstance();
+    return pref.getInt('idPasien') ?? 0;
   }
 }

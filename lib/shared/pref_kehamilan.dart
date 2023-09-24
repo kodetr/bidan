@@ -94,43 +94,70 @@ class PrefKehamilan {
     return pref.getDouble('IMT') ?? 0;
   }
 
-  static saveKehamilan(String input) async {
+  static saveKehamilan(int input) async {
     final SharedPreferences pref = await SharedPreferences.getInstance();
-    pref.setString('Kehamilan', input);
+    pref.setInt('Kehamilan', input);
   }
 
   static readKehamilan() async {
     final SharedPreferences pref = await SharedPreferences.getInstance();
-    return pref.getString('Kehamilan') ?? '';
+    return pref.getInt('Kehamilan') ?? 0;
   }
 
-  static savePersalinan(String input) async {
+  static savePersalinan(int input) async {
     final SharedPreferences pref = await SharedPreferences.getInstance();
-    pref.setString('persalinan', input);
+    pref.setInt('persalinan', input);
   }
 
   static readPersalinan() async {
     final SharedPreferences pref = await SharedPreferences.getInstance();
-    return pref.getString('persalinan') ?? '';
+    return pref.getInt('persalinan') ?? 0;
   }
 
-  static saveKeguguran(String input) async {
+  static saveKeguguran(int input) async {
     final SharedPreferences pref = await SharedPreferences.getInstance();
-    pref.setString('keguguran', input);
+    pref.setInt('keguguran', input);
   }
 
   static readKeguguran() async {
     final SharedPreferences pref = await SharedPreferences.getInstance();
-    return pref.getString('keguguran') ?? '';
+    return pref.getInt('keguguran') ?? 0;
   }
 
-  static saveAnakHidup(String input) async {
+  static saveAnakHidup(int input) async {
     final SharedPreferences pref = await SharedPreferences.getInstance();
-    pref.setString('anakHidup', input);
+    pref.setInt('anakHidup', input);
   }
 
   static readAnakHidup() async {
     final SharedPreferences pref = await SharedPreferences.getInstance();
-    return pref.getString('anakHidup') ?? '';
+    return pref.getInt('anakHidup') ?? 0;
+  }
+
+  static saveIdPasien(int input) async {
+    final SharedPreferences pref = await SharedPreferences.getInstance();
+    pref.setInt('IdPasien', input);
+  }
+
+  static readIdPasien() async {
+    final SharedPreferences pref = await SharedPreferences.getInstance();
+    return pref.getInt('IdPasien') ?? 0;
+  }
+
+  static clearAll() async {
+    saveHariPertamaHaidTerakhir('');
+    saveHariPerkiraanLahir('');
+    saveRiwayatKomplikasiKehamilandanPersalinanSebelumnya('');
+    saveRiwayatPenyakit('');
+    saveRiwayatPenyakitKeluarga('');
+    saveRiwayatPerilakuBerisiko('');
+    saveBBSebelumHamil(0);
+    saveTB(0);
+    saveIMT(0);
+    saveKehamilan(0);
+    savePersalinan(0);
+    saveKeguguran(0);
+    saveAnakHidup(0);
+    saveIdPasien(0);
   }
 }

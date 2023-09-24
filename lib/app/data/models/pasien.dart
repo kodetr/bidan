@@ -1,5 +1,5 @@
 class Pasien {
-  String? nomorRekamMedis;
+  int? nomorRekamMedis;
   String? nomorKartuKeluarga;
   String? nomorKTPNIK;
   String? namaIbu;

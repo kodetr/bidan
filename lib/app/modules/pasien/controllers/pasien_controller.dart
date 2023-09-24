@@ -1,19 +1,23 @@
 import 'package:bidan/app/data/db/db_manager.dart';
-import 'package:bidan/app/data/models/kabupaten.dart';
 import 'package:bidan/app/data/models/kecamatan.dart';
+import 'package:bidan/app/data/models/desa.dart';
+import 'package:bidan/app/modules/pasien/controllers/pasien_list_controller.dart';
 import 'package:bidan/shared/pref_pasien.dart';
+import 'package:bidan/shared/randomid.dart';
 import 'package:bidan/shared/snackbar.dart';
 import 'package:flutter/widgets.dart';
 import 'package:get/get.dart';
 import 'package:sqflite/sqflite.dart';
 
 class PasienController extends GetxController {
+  final PasienListController pasienListC = Get.find();
   DatabaseManager database = DatabaseManager.instance;
 
   RxBool isLoading = false.obs;
-  RxList allKabupaten = <Kabupaten>[].obs;
+
   RxList allKecamatan = <Kecamatan>[].obs;
-  RxInt idKabupaten = 0.obs;
+  RxList allDesa = <Desa>[].obs;
+  RxString idKecamatan = ''.obs;
 
   final nomorRekamMedisController = TextEditingController();
   final nomorKartuKeluargaControl = TextEditingController();
@@ -22,14 +26,14 @@ class PasienController extends GetxController {
   final noHPNoWaControl = TextEditingController();
   final domisiliControl = TextEditingController();
   final provinsiControl = TextEditingController();
-  final desaControl = TextEditingController();
+  final kabupatenControl = TextEditingController();
   final alamatControl = TextEditingController();
   final bpjsControl = TextEditingController();
   final namaSuamiControl = TextEditingController();
   final noHPWASuamiControl = TextEditingController();
 
-  final kabupaten = ''.obs;
   final kecamatan = ''.obs;
+  final desa = ''.obs;
   final gologanDarah = ''.obs;
 
   final RxList<String> rhesus = ["+", "-"].obs;
@@ -38,13 +42,13 @@ class PasienController extends GetxController {
   @override
   void onInit() {
     loadData();
-    getAllKabupaten();
     getAllKecamatan();
+    getAllDesa();
     super.onInit();
   }
 
   Future<void> loadData() async {
-    var nomorRekamMedis = await PrefPasien.readNomorRekamMedis();
+    // var nomorRekamMedis = await PrefPasien.readNomorRekamMedis();
     var nomorKartuKeluarga = await PrefPasien.readNomorKartuKeluarga();
     var nomorKTPNIK = await PrefPasien.readNomorKTPNIK();
     var namaIbu = await PrefPasien.readNamaIbu();
@@ -53,7 +57,7 @@ class PasienController extends GetxController {
     var provinsi = await PrefPasien.readProvinsi();
     var kab = await PrefPasien.readKabupaten();
     var kec = await PrefPasien.readKecamatan();
-    var desa = await PrefPasien.readDesa();
+    var des = await PrefPasien.readDesa();
     var alamat = await PrefPasien.readAlamat();
     var bPJS = await PrefPasien.readBPJS();
     var namaSuami = await PrefPasien.readNamaSuami();
@@ -61,20 +65,20 @@ class PasienController extends GetxController {
     var golDarah = await PrefPasien.readGolonganDarah();
     var rh = await PrefPasien.readRhesus();
 
-    nomorRekamMedisController.text = nomorRekamMedis;
+    nomorRekamMedisController.text = RandomId.random().toString();
     nomorKartuKeluargaControl.text = nomorKartuKeluarga;
     nomorKTPNIKControl.text = nomorKTPNIK;
     namaIbuControl.text = namaIbu;
     noHPNoWaControl.text = noHPNoWa;
     domisiliControl.text = domisili;
     provinsiControl.text = provinsi;
-    desaControl.text = desa;
+    kabupatenControl.text = kab;
     alamatControl.text = alamat;
     bpjsControl.text = bPJS;
     namaSuamiControl.text = namaSuami;
     noHPWASuamiControl.text = noHPWASuami;
 
-    kabupaten.value = kab;
+    desa.value = des;
     kecamatan.value = kec;
     gologanDarah.value = golDarah;
     selectRadio.value = rh;
@@ -94,9 +98,9 @@ class PasienController extends GetxController {
         noHPNoWaControl.text.isNotEmpty &&
         domisiliControl.text.isNotEmpty &&
         provinsiControl.text.isNotEmpty &&
-        kabupaten.value.isNotEmpty &&
+        // desa.value.isNotEmpty &&
         kecamatan.value.isNotEmpty &&
-        desaControl.text.isNotEmpty &&
+        kabupatenControl.text.isNotEmpty &&
         alamatControl.text.isNotEmpty &&
         bpjsControl.text.isNotEmpty &&
         namaSuamiControl.text.isNotEmpty &&
@@ -114,9 +118,9 @@ class PasienController extends GetxController {
           "noHPNoWa": noHPNoWaControl.text,
           "domisili": domisiliControl.text,
           "provinsi": provinsiControl.text,
-          "kabupaten": kabupaten.value,
+          "desa": desa.value,
           "kecamatan": kecamatan.value,
-          "desa": desaControl.text,
+          "kabupaten": kabupatenControl.text,
           "alamat": alamatControl.text,
           "bPJS": bpjsControl.text,
           "namaSuami": namaSuamiControl.text,
@@ -131,15 +135,18 @@ class PasienController extends GetxController {
       CustomSnackBar.showToast(context, "Berhasil disimpan");
 
       clear();
+
+      await pasienListC.getAll();
+      Get.back();
     } else {
       CustomSnackBar.showToast(context, "Inputan belum lengkap");
     }
   }
 
-  Future<void> getAllKabupaten() async {
+  Future<void> getAllKecamatan() async {
     Database db = await database.db;
     List<Map<String, dynamic>> data = await db.query(
-      "tbl_kabupaten",
+      "tbl_kecamatan",
       columns: [
         "id",
         "kecamatan",
@@ -148,27 +155,44 @@ class PasienController extends GetxController {
     );
 
     if (data.isNotEmpty) {
-      allKabupaten(Kabupaten.toJsonList(data));
-      allKabupaten.refresh();
-    } else {
-      allKabupaten.clear();
-      allKabupaten.refresh();
-    }
-  }
-
-  Future<void> getAllKecamatan() async {
-    Database db = await database.db;
-
-    List<Map<String, dynamic>> data = await db.query('tbl_kecamatan',
-        where: 'id_kabupaten=?', whereArgs: [idKabupaten.value]);
-
-    if (data.isNotEmpty) {
       allKecamatan(Kecamatan.toJsonList(data));
       allKecamatan.refresh();
     } else {
       allKecamatan.clear();
       allKecamatan.refresh();
     }
+    await getAllDesa();
+  }
+
+  Future<void> getAllDesa() async {
+    Database db = await database.db;
+    String kec = idKecamatan.value;
+    if (kec.isNotEmpty) {
+      String id = kec.substring(0, 1);
+
+      List<Map<String, dynamic>> data =
+          await db.query('tbl_desa', where: 'id_kecamatan=?', whereArgs: [id]);
+
+      if (data.isNotEmpty) {
+        allDesa(Desa.toJsonList(data));
+        allDesa.refresh();
+      } else {
+        allDesa.clear();
+        allDesa.refresh();
+      }
+    }
+    // else {
+    //   List<Map<String, dynamic>> data = await db.query(
+    //     "tbl_desa",
+    //   );
+    //   if (data.isNotEmpty) {
+    //     allDesa(Desa.toJsonList(data));
+    //     allDesa.refresh();
+    //   } else {
+    //     allDesa.clear();
+    //     allDesa.refresh();
+    //   }
+    // }
   }
 
   clear() {
@@ -180,9 +204,9 @@ class PasienController extends GetxController {
     noHPNoWaControl.text = '';
     domisiliControl.text = '';
     provinsiControl.text = '';
-    kabupaten.value = '';
+    desa.value = '';
     kecamatan.value = '';
-    desaControl.text = '';
+    kabupatenControl.text = '';
     alamatControl.text = '';
     bpjsControl.text = '';
     namaSuamiControl.text = '';

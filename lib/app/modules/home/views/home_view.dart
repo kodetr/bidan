@@ -18,7 +18,7 @@ class HomeView extends GetView<HomeController> {
       ),
       floatingActionButton: FloatingActionButton(
         onPressed: () {
-          Get.toNamed(Routes.PASIEN);
+          Get.toNamed(Routes.PASIENLIST);
         },
         backgroundColor: purpleColor,
         child: const Icon(Icons.add),

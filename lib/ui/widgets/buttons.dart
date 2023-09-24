@@ -40,6 +40,50 @@ class CustomFillButton extends StatelessWidget {
   }
 }
 
+class CustomFillButtonMenu extends StatelessWidget {
+  const CustomFillButtonMenu({
+    super.key,
+    required this.title,
+    this.height = 50,
+    this.onPressed,
+    this.bgcolor,
+    this.textcolor,
+  });
+
+  final String title;
+  final double height;
+  final VoidCallback? onPressed;
+  final Color? bgcolor;
+  final Color? textcolor;
+
+  @override
+  Widget build(BuildContext context) {
+    return SizedBox(
+      height: height,
+      child: TextButton(
+        onPressed: onPressed,
+        style: TextButton.styleFrom(
+          backgroundColor: bgcolor,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(56),
+          ),
+        ),
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 10),
+          child: Text(
+            title,
+            style: whiteTextStyle.copyWith(
+              fontSize: 14,
+              fontWeight: semiBold,
+              color: textcolor,
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
 class CustomTextButton extends StatelessWidget {
   const CustomTextButton({
     super.key,

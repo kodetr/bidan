@@ -1,25 +1,25 @@
 class Kecamatan {
   int? id;
-  String? desa;
-  int? idKabupaten;
+  String? kecamatan;
+  String? puskesmas;
 
   Kecamatan({
     this.id,
-    this.desa,
-    this.idKabupaten,
+    this.kecamatan,
+    this.puskesmas,
   });
 
   Kecamatan.fromJson(Map<String, dynamic> json) {
     id = json['id'];
-    desa = json['desa'];
-    idKabupaten = json['id_kabupaten'];
+    kecamatan = json['kecamatan'];
+    puskesmas = json['puskesmas'];
   }
 
   Map<String, dynamic> toJson() {
     final data = <String, dynamic>{};
     data['id'] = id;
-    data['desa'] = desa;
-    data['id_kabupaten'] = idKabupaten;
+    data['kecamatan'] = kecamatan;
+    data['puskesmas'] = puskesmas;
     return data;
   }
 

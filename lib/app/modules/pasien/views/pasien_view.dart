@@ -1,5 +1,3 @@
-import 'package:bidan/app/data/db/db_manager.dart';
-import 'package:bidan/app/data/models/kabupaten.dart';
 import 'package:bidan/app/modules/pasien/controllers/pasien_controller.dart';
 import 'package:bidan/app/routes/app_pages.dart';
 import 'package:bidan/shared/pref_pasien.dart';
@@ -17,7 +15,7 @@ class PasienView extends GetView<PasienController> {
         title: const Text('INPUT PASIEN'),
         leading: IconButton(
           onPressed: () {
-            Get.toNamed(Routes.HOME);
+            Get.toNamed(Routes.PASIENLIST);
           },
           icon: Icon(
             Icons.arrow_back,
@@ -25,414 +23,394 @@ class PasienView extends GetView<PasienController> {
           ),
         ),
       ),
-      body: ListView(
-        padding: const EdgeInsets.symmetric(
-          horizontal: 24,
-        ),
-        children: [
-          const SizedBox(
-            height: 30,
-          ),
-          Container(
-            padding: const EdgeInsets.all(22),
-            margin: const EdgeInsets.only(bottom: 30),
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(20),
-              color: whiteColor,
-            ),
-            child: SingleChildScrollView(
-              scrollDirection: Axis.vertical,
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  /// test
-
-                  CustomFormField(
-                    title: 'Nomor Rekam Medis',
-                    controller: controller.nomorRekamMedisController,
-                    inputType: TextInputType.number,
-                    onChanged: (value) async {
-                      PrefPasien.saveNomorRekamMedis(value);
-                    },
-                  ),
-                  const SizedBox(
-                    height: 16,
-                  ),
-                  CustomFormField(
-                    title: 'Nomor Kartu Keluarga',
-                    controller: controller.nomorKartuKeluargaControl,
-                    inputType: TextInputType.number,
-                    onChanged: (value) async {
-                      PrefPasien.saveNomorKartuKeluarga(value);
-                    },
-                  ),
-                  const SizedBox(
-                    height: 16,
-                  ),
-                  CustomFormField(
-                    title: 'Nomor KTP / NIK',
-                    controller: controller.nomorKTPNIKControl,
-                    inputType: TextInputType.number,
-                    onChanged: (value) async {
-                      PrefPasien.saveNomorKTPNIK(value);
-                    },
-                  ),
-                  const SizedBox(
-                    height: 16,
-                  ),
-                  CustomFormField(
-                    title: 'Nama Ibu',
-                    controller: controller.namaIbuControl,
-                    onChanged: (value) async {
-                      PrefPasien.saveNamaIbu(value);
-                    },
-                  ),
-                  const SizedBox(
-                    height: 16,
-                  ),
-                  CustomFormField(
-                    title: 'No HP / No Wa',
-                    controller: controller.noHPNoWaControl,
-                    inputType: TextInputType.phone,
-                    onChanged: (value) async {
-                      PrefPasien.saveNoHPNoWa(value);
-                    },
-                  ),
-                  const SizedBox(
-                    height: 16,
-                  ),
-                  CustomFormField(
-                    title: 'Domisili',
-                    controller: controller.domisiliControl,
-                    onChanged: (value) async {
-                      PrefPasien.saveDomisili(value);
-                    },
-                  ),
-                  const SizedBox(
-                    height: 16,
-                  ),
-                  CustomFormField(
-                    title: 'Provinsi',
-                    controller: controller.provinsiControl,
-                    onChanged: (value) async {
-                      PrefPasien.saveProvinsi(value);
-                    },
-                  ),
-                  const SizedBox(
-                    height: 16,
-                  ),
-
-                  // CustomFormField(
-                  //   title: 'Kabupaten',
-                  //   controller: controller.kabupatenControl,
-                  //   onChanged: (value) async {
-                  //     PrefPasien.saveKabupaten(value);
-                  //   },
-                  // ),
-
-                  Text(
-                    'Kabupaten',
-                    style: blackTextStyle.copyWith(
-                      fontWeight: medium,
-                    ),
-                  ),
-                  const SizedBox(
-                    height: 8,
-                  ),
-                  InputDecorator(
-                    decoration: const InputDecoration(
-                      border: OutlineInputBorder(
-                        borderRadius: BorderRadius.all(
-                          Radius.circular(15),
-                        ),
-                      ),
-                    ),
-                    child: DropdownButtonHideUnderline(
-                      child: FutureBuilder(
-                          future: controller.getAllKabupaten(),
-                          builder: (context, snapshot) => DropdownButton(
-                                hint: Obx(
-                                  () => controller.kabupaten.value.isEmpty
-                                      ? Text(
-                                          'Pilih..',
-                                          style: blackTextStyle.copyWith(
-                                            fontWeight: medium,
-                                          ),
-                                        )
-                                      : Text(
-                                          controller.kabupaten.value,
-                                          style: blackTextStyle.copyWith(
-                                            fontWeight: medium,
-                                          ),
-                                        ),
-                                ),
-                                isDense: true,
-                                isExpanded: true,
-                                items: controller.allKabupaten.map((value) {
-                                  return DropdownMenuItem(
-                                    value: value.kecamatan,
-                                    child: Text(
-                                      value.kecamatan!,
-                                      style: blackTextStyle.copyWith(
-                                          fontWeight: medium),
-                                    ),
-                                  );
-                                }).toList(),
-                                onChanged: (value) async {
-                                  // controller.idKabupaten.value = 2;
-
-                                  controller.kabupaten.value = value.toString();
-                                  PrefPasien.saveKabupaten(value.toString());
-                                },
-                              )),
-                    ),
-                  ),
-
-//                  const SizedBox(
-//                     height: 16,
-//                   ),
-//                   CustomFormField(
-//                     title: 'Kecamatan',
-//                     controller: controller.kecamatanControl,
-//                     onChanged: (value) async {
-//                       PrefPasien.saveKecamatan(value);
-//                     },
-//                   ),
-                  const SizedBox(
-                    height: 16,
-                  ),
-                  Text(
-                    'Kecamatan',
-                    style: blackTextStyle.copyWith(
-                      fontWeight: medium,
-                    ),
-                  ),
-
-                  const SizedBox(
-                    height: 8,
-                  ),
-                  InputDecorator(
-                    decoration: const InputDecoration(
-                      border: OutlineInputBorder(
-                        borderRadius: BorderRadius.all(
-                          Radius.circular(15),
-                        ),
-                      ),
-                    ),
-                    child: DropdownButtonHideUnderline(
-                      child: FutureBuilder(
-                          future: controller.getAllKecamatan(),
-                          builder: (context, snapshot) => DropdownButton(
-                                hint: Obx(
-                                  () => controller.kecamatan.value.isEmpty
-                                      ? Text(
-                                          'Pilih..',
-                                          style: blackTextStyle.copyWith(
-                                            fontWeight: medium,
-                                          ),
-                                        )
-                                      : Text(
-                                          controller.kecamatan.value,
-                                          style: blackTextStyle.copyWith(
-                                            fontWeight: medium,
-                                          ),
-                                        ),
-                                ),
-                                isDense: true,
-                                isExpanded: true,
-                                items: controller.allKecamatan.map((value) {
-                                  return DropdownMenuItem(
-                                    value: value.desa,
-                                    child: Text(
-                                      value.desa!,
-                                      style: blackTextStyle.copyWith(
-                                          fontWeight: medium),
-                                    ),
-                                  );
-                                }).toList(),
-                                onChanged: (value) async {
-                                  controller.kecamatan.value = value.toString();
-                                  PrefPasien.saveKecamatan(value.toString());
-                                },
-                              )),
-                    ),
-                  ),
-
-                  const SizedBox(
-                    height: 16,
-                  ),
-                  CustomFormField(
-                    title: 'Desa',
-                    controller: controller.desaControl,
-                    onChanged: (value) async {
-                      PrefPasien.saveDesa(value);
-                    },
-                  ),
-                  const SizedBox(
-                    height: 16,
-                  ),
-                  CustomFormField(
-                    title: 'Alamat',
-                    controller: controller.alamatControl,
-                    onChanged: (value) async {
-                      PrefPasien.saveAlamat(value);
-                    },
-                  ),
-                  const SizedBox(
-                    height: 16,
-                  ),
-                  CustomFormField(
-                    title: 'BPJS',
-                    controller: controller.bpjsControl,
-                    onChanged: (value) async {
-                      PrefPasien.saveBPJS(value);
-                    },
-                  ),
-                  const SizedBox(
-                    height: 16,
-                  ),
-                  CustomFormField(
-                    title: 'Nama Suami / Pendamping',
-                    controller: controller.namaSuamiControl,
-                    onChanged: (value) async {
-                      PrefPasien.saveNamaSuami(value);
-                    },
-                  ),
-                  const SizedBox(
-                    height: 16,
-                  ),
-                  CustomFormField(
-                    title: 'No HP / WA Suami / Pendamping',
-                    controller: controller.noHPWASuamiControl,
-                    inputType: TextInputType.phone,
-                    onChanged: (value) async {
-                      PrefPasien.saveNoHPWASuami(value);
-                    },
-                  ),
-                  const SizedBox(
-                    height: 16,
-                  ),
-                  Text(
-                    'Golongan Darah',
-                    style: blackTextStyle.copyWith(
-                      fontWeight: medium,
-                    ),
-                  ),
-                  const SizedBox(
-                    height: 8,
-                  ),
-                  InputDecorator(
-                    decoration: const InputDecoration(
-                      border: OutlineInputBorder(
-                        borderRadius: BorderRadius.all(
-                          Radius.circular(15),
-                        ),
-                      ),
-                    ),
-                    child: DropdownButtonHideUnderline(
-                        child: DropdownButton(
-                      hint: Obx(
-                        () => controller.gologanDarah.value == ''
-                            ? Text(
-                                'Pilih..',
-                                style: blackTextStyle.copyWith(
-                                  fontWeight: medium,
-                                ),
-                              )
-                            : Text(
-                                controller.gologanDarah.value,
-                                style: blackTextStyle.copyWith(
-                                  fontWeight: medium,
-                                ),
-                              ),
-                      ),
-                      isDense: true,
-                      isExpanded: true,
-                      items: [
-                        'A',
-                        'B',
-                        'AB',
-                        'O',
-                        'Tidak Diketahui',
-                      ].map((value) {
-                        return DropdownMenuItem(
-                          value: value,
-                          child: Text(
-                            value,
-                            style: blackTextStyle.copyWith(fontWeight: medium),
-                          ),
-                        );
-                      }).toList(),
-                      onChanged: (value) async {
-                        controller.gologanDarah.value = value.toString();
-                        PrefPasien.saveGolonganDarah(value.toString());
-                      },
-                    )),
-                  ),
-                  const SizedBox(
-                    height: 16,
-                  ),
-                  Text(
-                    'Rhesus',
-                    style: blackTextStyle.copyWith(
-                      fontWeight: medium,
-                    ),
-                  ),
-                  ListTile(
-                    title: Text(
-                      '+',
-                      style: blackTextStyle.copyWith(
-                        fontWeight: regular,
-                      ),
-                    ),
-                    leading: Obx(
-                      () => Radio(
-                        value: controller.rhesus[0],
-                        groupValue: controller.selectRadio.value,
-                        onChanged: (value) {
-                          controller.onClickRadio(value);
-                        },
-                      ),
-                    ),
-                  ),
-                  ListTile(
-                    title: Text(
-                      '-',
-                      style: blackTextStyle.copyWith(
-                        fontWeight: regular,
-                      ),
-                    ),
-                    leading: Obx(
-                      () => Radio(
-                        value: controller.rhesus[1],
-                        groupValue: controller.selectRadio.value,
-                        onChanged: (value) {
-                          controller.onClickRadio(value);
-                        },
-                      ),
-                    ),
-                  ),
-                  const SizedBox(
-                    height: 30,
-                  ),
-                  Obx(
-                    () => CustomFillButton(
-                      title:
-                          controller.isLoading.isFalse ? "SAVE" : "LOADING...",
-                      onPressed: () async {
-                        // if (controller.isLoading.isFalse) {
-                        //   controller.add(context);
-                        // }
-
-                        // await getLoadAllKabupaten();
-                      },
-                    ),
-                  ),
-                ],
+      body: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 24),
+        child: SingleChildScrollView(
+          scrollDirection: Axis.vertical,
+          child: Column(
+            children: [
+              const SizedBox(
+                height: 20,
               ),
-            ),
+              Container(
+                padding: const EdgeInsets.all(22),
+                margin: const EdgeInsets.only(bottom: 30),
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(20),
+                  color: whiteColor,
+                ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    CustomFormField(
+                      title: 'Nomor Rekam Medis',
+                      controller: controller.nomorRekamMedisController,
+                      inputType: TextInputType.number,
+                      readOnly: true,
+                      onChanged: (value) async {
+                        PrefPasien.saveNomorRekamMedis(value);
+                      },
+                    ),
+                    const SizedBox(
+                      height: 16,
+                    ),
+                    CustomFormField(
+                      title: 'Nomor Kartu Keluarga',
+                      controller: controller.nomorKartuKeluargaControl,
+                      inputType: TextInputType.number,
+                      onChanged: (value) async {
+                        PrefPasien.saveNomorKartuKeluarga(value);
+                      },
+                    ),
+                    const SizedBox(
+                      height: 16,
+                    ),
+                    CustomFormField(
+                      title: 'Nomor KTP / NIK',
+                      controller: controller.nomorKTPNIKControl,
+                      inputType: TextInputType.number,
+                      onChanged: (value) async {
+                        PrefPasien.saveNomorKTPNIK(value);
+                      },
+                    ),
+                    const SizedBox(
+                      height: 16,
+                    ),
+                    CustomFormField(
+                      title: 'Nama Ibu',
+                      controller: controller.namaIbuControl,
+                      onChanged: (value) async {
+                        PrefPasien.saveNamaIbu(value);
+                      },
+                    ),
+                    const SizedBox(
+                      height: 16,
+                    ),
+                    CustomFormField(
+                      title: 'No HP / No Wa',
+                      controller: controller.noHPNoWaControl,
+                      inputType: TextInputType.phone,
+                      onChanged: (value) async {
+                        PrefPasien.saveNoHPNoWa(value);
+                      },
+                    ),
+                    const SizedBox(
+                      height: 16,
+                    ),
+                    CustomFormField(
+                      title: 'Domisili',
+                      controller: controller.domisiliControl,
+                      onChanged: (value) async {
+                        PrefPasien.saveDomisili(value);
+                      },
+                    ),
+                    const SizedBox(
+                      height: 16,
+                    ),
+                    CustomFormField(
+                      title: 'Provinsi',
+                      controller: controller.provinsiControl,
+                      onChanged: (value) async {
+                        PrefPasien.saveProvinsi(value);
+                      },
+                    ),
+                    const SizedBox(
+                      height: 16,
+                    ),
+                    CustomFormField(
+                      title: 'Kabupaten',
+                      controller: controller.kabupatenControl,
+                      onChanged: (value) async {
+                        PrefPasien.saveKabupaten(value);
+                      },
+                    ),
+                    const SizedBox(
+                      height: 16,
+                    ),
+                    Text(
+                      'Kecamatan',
+                      style: blackTextStyle.copyWith(
+                        fontWeight: medium,
+                      ),
+                    ),
+                    const SizedBox(
+                      height: 8,
+                    ),
+                    InputDecorator(
+                      decoration: const InputDecoration(
+                        border: OutlineInputBorder(
+                          borderRadius: BorderRadius.all(
+                            Radius.circular(15),
+                          ),
+                        ),
+                      ),
+                      child: DropdownButtonHideUnderline(
+                        child: FutureBuilder(
+                            future: controller.getAllKecamatan(),
+                            builder: (context, snapshot) => DropdownButton(
+                                  hint: Obx(
+                                    () => controller.kecamatan.value.isEmpty
+                                        ? Text(
+                                            'Pilih..',
+                                            style: blackTextStyle.copyWith(
+                                              fontWeight: medium,
+                                            ),
+                                          )
+                                        : Text(
+                                            controller.kecamatan.value,
+                                            style: blackTextStyle.copyWith(
+                                              fontWeight: medium,
+                                            ),
+                                          ),
+                                  ),
+                                  isDense: true,
+                                  isExpanded: true,
+                                  items: controller.allKecamatan.map((value) {
+                                    return DropdownMenuItem(
+                                      value: '${value.id}.${value.kecamatan}',
+                                      child: Text(
+                                        '${value.id}.${value.kecamatan}',
+                                        style: blackTextStyle.copyWith(
+                                            fontWeight: medium),
+                                      ),
+                                    );
+                                  }).toList(),
+                                  onChanged: (value) async {
+                                    controller.kecamatan.value =
+                                        value.toString();
+
+                                    PrefPasien.saveKecamatan(value.toString());
+
+                                    controller.idKecamatan.value =
+                                        value.toString();
+                                    await controller.getAllDesa();
+                                  },
+                                )),
+                      ),
+                    ),
+                    const SizedBox(
+                      height: 16,
+                    ),
+                    Text(
+                      'Desa',
+                      style: blackTextStyle.copyWith(
+                        fontWeight: medium,
+                      ),
+                    ),
+                    const SizedBox(
+                      height: 8,
+                    ),
+                    InputDecorator(
+                      decoration: const InputDecoration(
+                        border: OutlineInputBorder(
+                          borderRadius: BorderRadius.all(
+                            Radius.circular(15),
+                          ),
+                        ),
+                      ),
+                      child: DropdownButtonHideUnderline(
+                        child: FutureBuilder(
+                            future: controller.getAllDesa(),
+                            builder: (context, snapshot) => DropdownButton(
+                                  hint: Obx(
+                                    () => controller.desa.value.isEmpty
+                                        ? Text(
+                                            'Pilih..',
+                                            style: blackTextStyle.copyWith(
+                                              fontWeight: medium,
+                                            ),
+                                          )
+                                        : Text(
+                                            controller.desa.value,
+                                            style: blackTextStyle.copyWith(
+                                              fontWeight: medium,
+                                            ),
+                                          ),
+                                  ),
+                                  isDense: true,
+                                  isExpanded: true,
+                                  items: controller.allDesa.map((value) {
+                                    return DropdownMenuItem(
+                                      value: value.desa,
+                                      child: Text(
+                                        value.desa!,
+                                        style: blackTextStyle.copyWith(
+                                            fontWeight: medium),
+                                      ),
+                                    );
+                                  }).toList(),
+                                  onChanged: (value) async {
+                                    PrefPasien.saveDesa(value.toString());
+                                  },
+                                )),
+                      ),
+                    ),
+                    const SizedBox(
+                      height: 16,
+                    ),
+                    CustomFormField(
+                      title: 'Alamat',
+                      controller: controller.alamatControl,
+                      onChanged: (value) async {
+                        PrefPasien.saveAlamat(value);
+                      },
+                    ),
+                    const SizedBox(
+                      height: 16,
+                    ),
+                    CustomFormField(
+                      title: 'BPJS',
+                      controller: controller.bpjsControl,
+                      onChanged: (value) async {
+                        PrefPasien.saveBPJS(value);
+                      },
+                    ),
+                    const SizedBox(
+                      height: 16,
+                    ),
+                    CustomFormField(
+                      title: 'Nama Suami / Pendamping',
+                      controller: controller.namaSuamiControl,
+                      onChanged: (value) async {
+                        PrefPasien.saveNamaSuami(value);
+                      },
+                    ),
+                    const SizedBox(
+                      height: 16,
+                    ),
+                    CustomFormField(
+                      title: 'No HP / WA Suami / Pendamping',
+                      controller: controller.noHPWASuamiControl,
+                      inputType: TextInputType.phone,
+                      onChanged: (value) async {
+                        PrefPasien.saveNoHPWASuami(value);
+                      },
+                    ),
+                    const SizedBox(
+                      height: 16,
+                    ),
+                    Text(
+                      'Golongan Darah',
+                      style: blackTextStyle.copyWith(
+                        fontWeight: medium,
+                      ),
+                    ),
+                    const SizedBox(
+                      height: 8,
+                    ),
+                    InputDecorator(
+                      decoration: const InputDecoration(
+                        border: OutlineInputBorder(
+                          borderRadius: BorderRadius.all(
+                            Radius.circular(15),
+                          ),
+                        ),
+                      ),
+                      child: DropdownButtonHideUnderline(
+                          child: DropdownButton(
+                        hint: Obx(
+                          () => controller.gologanDarah.value == ''
+                              ? Text(
+                                  'Pilih..',
+                                  style: blackTextStyle.copyWith(
+                                    fontWeight: medium,
+                                  ),
+                                )
+                              : Text(
+                                  controller.gologanDarah.value,
+                                  style: blackTextStyle.copyWith(
+                                    fontWeight: medium,
+                                  ),
+                                ),
+                        ),
+                        isDense: true,
+                        isExpanded: true,
+                        items: [
+                          'A',
+                          'B',
+                          'AB',
+                          'O',
+                          'Tidak Diketahui',
+                        ].map((value) {
+                          return DropdownMenuItem(
+                            value: value,
+                            child: Text(
+                              value,
+                              style:
+                                  blackTextStyle.copyWith(fontWeight: medium),
+                            ),
+                          );
+                        }).toList(),
+                        onChanged: (value) async {
+                          controller.gologanDarah.value = value.toString();
+                          PrefPasien.saveGolonganDarah(value.toString());
+                        },
+                      )),
+                    ),
+                    const SizedBox(
+                      height: 16,
+                    ),
+                    Text(
+                      'Rhesus',
+                      style: blackTextStyle.copyWith(
+                        fontWeight: medium,
+                      ),
+                    ),
+                    ListTile(
+                      title: Text(
+                        '+',
+                        style: blackTextStyle.copyWith(
+                          fontWeight: regular,
+                        ),
+                      ),
+                      leading: Obx(
+                        () => Radio(
+                          value: controller.rhesus[0],
+                          groupValue: controller.selectRadio.value,
+                          onChanged: (value) {
+                            controller.onClickRadio(value);
+                          },
+                        ),
+                      ),
+                    ),
+                    ListTile(
+                      title: Text(
+                        '-',
+                        style: blackTextStyle.copyWith(
+                          fontWeight: regular,
+                        ),
+                      ),
+                      leading: Obx(
+                        () => Radio(
+                          value: controller.rhesus[1],
+                          groupValue: controller.selectRadio.value,
+                          onChanged: (value) {
+                            controller.onClickRadio(value);
+                          },
+                        ),
+                      ),
+                    ),
+                    const SizedBox(
+                      height: 30,
+                    ),
+                    Obx(
+                      () => CustomFillButton(
+                        title: controller.isLoading.isFalse
+                            ? "Simpan"
+                            : "Tunggu...",
+                        onPressed: () async {
+                          if (controller.isLoading.isFalse) {
+                            controller.add(context);
+                          }
+                        },
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ],
           ),
-        ],
+        ),
       ),
     );
   }
