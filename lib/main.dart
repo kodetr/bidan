@@ -5,7 +5,7 @@
 // import 'package:bidan/ui/pages/menu_page.dart';
 // import 'package:bidan/ui/pages/splash_page.dart';
 import 'package:bidan/app/routes/app_pages.dart';
-import 'package:bidan/shared/theme.dart';
+import 'package:bidan/app/shared/theme.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 

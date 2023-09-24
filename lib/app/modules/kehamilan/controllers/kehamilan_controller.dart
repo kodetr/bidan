@@ -1,8 +1,8 @@
 import 'package:bidan/app/data/db/db_manager.dart';
 import 'package:bidan/app/modules/kehamilan/controllers/kehamilan_list_controller.dart';
-import 'package:bidan/shared/pref_kehamilan.dart';
-import 'package:bidan/shared/pref_pasien.dart';
-import 'package:bidan/shared/snackbar.dart';
+import 'package:bidan/app/shared/pref_kehamilan.dart';
+import 'package:bidan/app/shared/pref_pasien.dart';
+import 'package:bidan/app/shared/snackbar.dart';
 import 'package:flutter/widgets.dart';
 import 'package:get/get.dart';
 import 'package:sqflite/sqflite.dart';

@@ -1,6 +1,6 @@
 import 'package:bidan/app/data/db/db_manager.dart';
 import 'package:bidan/app/data/models/kehamilan.dart';
-import 'package:bidan/shared/pref_pasien.dart';
+import 'package:bidan/app/shared/pref_pasien.dart';
 import 'package:get/get.dart';
 import 'package:sqflite/sqflite.dart';
 

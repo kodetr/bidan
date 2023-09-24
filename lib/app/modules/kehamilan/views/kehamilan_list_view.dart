@@ -1,8 +1,8 @@
 import 'package:bidan/app/data/models/kehamilan.dart';
 import 'package:bidan/app/modules/kehamilan/controllers/kehamilan_list_controller.dart';
 import 'package:bidan/app/routes/app_pages.dart';
-import 'package:bidan/shared/theme.dart';
-import 'package:bidan/ui/widgets/result_item.dart';
+import 'package:bidan/app/shared/theme.dart';
+import 'package:bidan/app/widgets/result_item.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
