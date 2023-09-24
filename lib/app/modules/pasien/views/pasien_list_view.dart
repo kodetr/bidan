@@ -179,12 +179,16 @@ class PasienListView extends GetView<PasienListController> {
                 PasienServiceItem(
                   iconUrl: 'assets/ic_reward.png',
                   title: 'Pemantauan',
-                  onTap: () {},
+                  onTap: () {
+                    Get.toNamed(Routes.PEMANTAUAN);
+                  },
                 ),
                 PasienServiceItem(
                   iconUrl: 'assets/ic_reward.png',
                   title: 'Persalinan',
-                  onTap: () {},
+                  onTap: () {
+                    Get.toNamed(Routes.PERSALINAN);
+                  },
                 ),
               ],
             ),

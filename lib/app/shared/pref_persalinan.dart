@@ -1,14 +1,14 @@
 import 'package:shared_preferences/shared_preferences.dart';
 
-class PrefFormulirPemantauan {
-  static saveIDIbu(String input) async {
+class PrefPersalinan {
+  static saveIDIbu(int input) async {
     final SharedPreferences pref = await SharedPreferences.getInstance();
-    pref.setString('idIbu', input);
+    pref.setInt('idIbu', input);
   }
 
   static readIDIbu() async {
     final SharedPreferences pref = await SharedPreferences.getInstance();
-    return pref.getString('idIbu') ?? '';
+    return pref.getInt('idIbu') ?? 0;
   }
 
   static saveNamaIbu(String input) async {
@@ -271,6 +271,16 @@ class PrefFormulirPemantauan {
     return pref.getString('komplikasiPersalinan') ?? '';
   }
 
+  static saveNifas(String input) async {
+    final SharedPreferences pref = await SharedPreferences.getInstance();
+    pref.setString('nifas', input);
+  }
+
+  static readNifas() async {
+    final SharedPreferences pref = await SharedPreferences.getInstance();
+    return pref.getString('nifas') ?? '';
+  }
+
   static saveKesimpulan(String input) async {
     final SharedPreferences pref = await SharedPreferences.getInstance();
     pref.setString('kesimpulan', input);
@@ -279,5 +289,37 @@ class PrefFormulirPemantauan {
   static readKesimpulan() async {
     final SharedPreferences pref = await SharedPreferences.getInstance();
     return pref.getString('kesimpulan') ?? '';
+  }
+
+  static clearAll() async {
+    saveIDIbu(0);
+    saveNamaIbu('');
+    saveTekananDarahSis(0);
+    saveTekananDarahDias(0);
+    saveSuhu(0);
+    saveNadi(0);
+    saveRespiratoryRate(0);
+    saveUsiaKehamilan(0);
+    saveUsiaKehamilanMenurutHPHT(0);
+    saveTinggiFundusUteri(0);
+    saveDetakJantung(0);
+    savePresentasi('');
+    saveKeadaanBayi('');
+    saveKeadaanIbu('');
+    savePilihPenolongPersalinan('');
+    saveNamaPenolongPersalinan('');
+    saveTanggalPersalinan('');
+    saveJamPersalinan('');
+    savePemeriksaanPersalinanIbu('');
+    saveManajemenAktifKala3('');
+    saveIMD('');
+    saveKomplikasi1('');
+    saveKomplikasi2('');
+    saveIdentitasBayi('');
+    saveBBSaatLahir(0);
+    savePBSaatLahir(0);
+    saveKomplikasiPersalinan('');
+    saveNifas('');
+    saveKesimpulan('');
   }
 }

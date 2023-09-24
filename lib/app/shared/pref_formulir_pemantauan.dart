@@ -1,14 +1,14 @@
 import 'package:shared_preferences/shared_preferences.dart';
 
 class PrefFormulirPemantauan {
-  static saveIDIbu(String input) async {
+  static saveIDIbu(int input) async {
     final SharedPreferences pref = await SharedPreferences.getInstance();
-    pref.setString('idIbu', input);
+    pref.setInt('idIbu', input);
   }
 
   static readIDIbu() async {
     final SharedPreferences pref = await SharedPreferences.getInstance();
-    return pref.getString('idIbu') ?? '';
+    return pref.getInt('idIbu') ?? 0;
   }
 
   static saveNamaIbu(String input) async {
@@ -369,5 +369,45 @@ class PrefFormulirPemantauan {
   static readKesimpulan() async {
     final SharedPreferences pref = await SharedPreferences.getInstance();
     return pref.getString('kesimpulan') ?? '';
+  }
+
+  static clearAll() async {
+    saveIDIbu(0);
+    saveNamaIbu('');
+    saveHPHT('');
+    saveHPL('');
+    saveUsiaKehamilan('');
+    saveTrimester('');
+    saveKunjungan('');
+    saveTanggalANC('');
+    saveDiperiksaOleh('');
+    saveNamaPemeriksa('');
+    saveBBSekarang(0);
+    saveStatusGizi(0);
+    saveDataPemeriksaanFisik('');
+    saveNadi(0);
+    saveRespiratoryRate(0);
+    saveSuhuBadan(0);
+    saveTekananDarahSis(0);
+    saveTekananDarahDias(0);
+    saveMap(0);
+    saveDataPemeriksaanKehamilan('');
+    saveTinggiFundusUteri(0);
+    saveJumlahJanin(0);
+    saveKomplikasiKehamilanSaatIni('');
+    saveDilakukanPemeriksaanHB(0);
+    saveDilakukanPemeriksaanProteinUrin(0);
+    saveDilakukanPemeriksaanReduksiGulaDarah(0);
+    saveDilakukanPemeriksaanHIV('');
+    saveDilakukanPemeriksaanSifilis('');
+    saveDilakukanPeeriksaanHBsAg('');
+    saveDilakukanPemeriksaanMalaria('');
+    saveDilakukanPemeriksaanTBC('');
+    saveUSG('');
+    saveDiagnosa('');
+    saveFaktorRisikoPreeklampsia('');
+    saveFaktorRisikoKehamilan('');
+    saveKunjunganUlang('');
+    saveKesimpulan('');
   }
 }

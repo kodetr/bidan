@@ -26,6 +26,7 @@ class Persalinan {
   int? bBSaatLahir;
   int? pBSaatLahir;
   String? komplikasiPersalinan;
+  String? nifas;
   String? kesimpulan;
 
   Persalinan({
@@ -56,6 +57,7 @@ class Persalinan {
     this.bBSaatLahir,
     this.pBSaatLahir,
     this.komplikasiPersalinan,
+    this.nifas,
     this.kesimpulan,
   });
 
@@ -87,6 +89,7 @@ class Persalinan {
     bBSaatLahir = json['bBSaatLahir'];
     pBSaatLahir = json['pBSaatLahir'];
     komplikasiPersalinan = json['komplikasiPersalinan'];
+    nifas = json['nifas'];
     kesimpulan = json['kesimpulan'];
   }
 
@@ -119,6 +122,7 @@ class Persalinan {
     data['bBSaatLahir'] = bBSaatLahir;
     data['pBSaatLahir'] = pBSaatLahir;
     data['komplikasiPersalinan'] = komplikasiPersalinan;
+    data['nifas'] = nifas;
     data['kesimpulan'] = kesimpulan;
 
     return data;

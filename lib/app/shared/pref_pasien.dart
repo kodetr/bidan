@@ -1,4 +1,4 @@
-import 'package:bidan/shared/randomid.dart';
+import 'package:bidan/app/shared/randomid.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class PrefPasien {
