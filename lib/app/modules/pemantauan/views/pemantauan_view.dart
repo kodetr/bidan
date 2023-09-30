@@ -262,6 +262,15 @@ class PemantauanView extends GetView<PemantauanController> {
                       )),
                     ),
                     const SizedBox(
+                      height: 10,
+                    ),
+                    Obx(() => controller.diperiksaOleh.value == 'Lainnya'
+                        ? CustomFormField(
+                            title: 'Keterangan',
+                            controller: controller.diperiksaOlehController,
+                          )
+                        : Container()),
+                    const SizedBox(
                       height: 16,
                     ),
                     CustomFormField(
@@ -561,6 +570,14 @@ class PemantauanView extends GetView<PemantauanController> {
                         },
                       )),
                     ),
+                    Obx(() =>
+                        controller.komplikasiKehamilanSaatIni.value == 'Lainnya'
+                            ? CustomFormField(
+                                title: '',
+                                controller: controller
+                                    .komplikasiKehamilanSaatIniController,
+                              )
+                            : Container()),
                     const SizedBox(
                       height: 16,
                     ),

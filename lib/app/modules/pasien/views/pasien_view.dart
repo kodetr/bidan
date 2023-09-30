@@ -239,6 +239,7 @@ class PasienView extends GetView<PasienController> {
                               );
                             }).toList(),
                             onChanged: (value) async {
+                              controller.setSelectedDesa(value.toString());
                               PrefPasien.saveDesa(value.toString());
                             },
                           ),
@@ -258,13 +259,76 @@ class PasienView extends GetView<PasienController> {
                     const SizedBox(
                       height: 16,
                     ),
-                    CustomFormField(
-                      title: 'BPJS',
-                      controller: controller.bpjsControl,
-                      onChanged: (value) async {
-                        PrefPasien.saveBPJS(value);
-                      },
+
+                    Text(
+                      'BPJS',
+                      style: blackTextStyle.copyWith(
+                        fontWeight: medium,
+                      ),
                     ),
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.start,
+                      children: [
+                        SizedBox(
+                          width: 120,
+                          height: 50,
+                          child: ListTile(
+                            title: Text(
+                              'Ya',
+                              style: blackTextStyle.copyWith(
+                                fontWeight: regular,
+                              ),
+                            ),
+                            leading: Obx(
+                              () => Radio(
+                                activeColor: purpleColor,
+                                value: controller.BPJS[0],
+                                groupValue: controller.selectRadioBPJS.value,
+                                onChanged: (value) {
+                                  controller.onClickRadioBPJS(value);
+                                },
+                              ),
+                            ),
+                          ),
+                        ),
+                        SizedBox(
+                          width: 140,
+                          height: 50,
+                          child: ListTile(
+                            title: Text(
+                              'Tidak',
+                              style: blackTextStyle.copyWith(
+                                fontWeight: regular,
+                              ),
+                            ),
+                            leading: Obx(
+                              () => Radio(
+                                activeColor: purpleColor,
+                                value: controller.BPJS[1],
+                                groupValue: controller.selectRadioBPJS.value,
+                                onChanged: (value) {
+                                  controller.onClickRadioBPJS(value);
+                                },
+                              ),
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+
+                    Obx(
+                      () => controller.selectRadioBPJS.value == 'Ya'
+                          ? CustomFormField(
+                              title: 'BPJS',
+                              controller: controller.bpjsControl,
+                              inputType: TextInputType.number,
+                              onChanged: (value) async {
+                                PrefPasien.saveBPJS(value);
+                              },
+                            )
+                          : Container(),
+                    ),
+
                     const SizedBox(
                       height: 16,
                     ),
@@ -372,9 +436,9 @@ class PasienView extends GetView<PasienController> {
                               () => Radio(
                                 activeColor: purpleColor,
                                 value: controller.rhesus[0],
-                                groupValue: controller.selectRadio.value,
+                                groupValue: controller.selectRadioRhesus.value,
                                 onChanged: (value) {
-                                  controller.onClickRadio(value);
+                                  controller.onClickRadioRhesus(value);
                                 },
                               ),
                             ),
@@ -394,9 +458,9 @@ class PasienView extends GetView<PasienController> {
                               () => Radio(
                                 activeColor: purpleColor,
                                 value: controller.rhesus[1],
-                                groupValue: controller.selectRadio.value,
+                                groupValue: controller.selectRadioRhesus.value,
                                 onChanged: (value) {
-                                  controller.onClickRadio(value);
+                                  controller.onClickRadioRhesus(value);
                                 },
                               ),
                             ),

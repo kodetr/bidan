@@ -37,7 +37,9 @@ class PasienController extends GetxController {
   final gologanDarah = ''.obs;
 
   final RxList<String> rhesus = ["+", "-"].obs;
-  RxString selectRadio = '+'.obs;
+  final RxList<String> BPJS = ["Ya", "Tidak"].obs;
+  RxString selectRadioRhesus = '+'.obs;
+  RxString selectRadioBPJS = ''.obs;
 
   @override
   void onInit() {
@@ -60,6 +62,7 @@ class PasienController extends GetxController {
     var des = await PrefPasien.readDesa();
     var alamat = await PrefPasien.readAlamat();
     var bPJS = await PrefPasien.readBPJS();
+    var sPJS = await PrefPasien.readSelectBPJS();
     var namaSuami = await PrefPasien.readNamaSuami();
     var noHPWASuami = await PrefPasien.readNoHPWASuami();
     var golDarah = await PrefPasien.readGolonganDarah();
@@ -81,13 +84,24 @@ class PasienController extends GetxController {
     desa.value = des;
     kecamatan.value = kec;
     gologanDarah.value = golDarah;
-    selectRadio.value = rh;
+    selectRadioRhesus.value = rh;
+    selectRadioBPJS.value = sPJS;
   }
 
-  onClickRadio(value) {
-    selectRadio.value = value;
+  onClickRadioRhesus(value) {
+    selectRadioRhesus.value = value;
     PrefPasien.saveRhesus(value);
     update();
+  }
+
+  onClickRadioBPJS(value) {
+    selectRadioBPJS.value = value;
+    PrefPasien.saveSelectBPJS(value);
+    update();
+  }
+
+  void setSelectedDesa(String value) {
+    desa.value = value;
   }
 
   add(BuildContext context) async {
@@ -98,11 +112,11 @@ class PasienController extends GetxController {
         noHPNoWaControl.text.isNotEmpty &&
         domisiliControl.text.isNotEmpty &&
         provinsiControl.text.isNotEmpty &&
-        // desa.value.isNotEmpty &&
+        desa.value.isNotEmpty &&
         kecamatan.value.isNotEmpty &&
         kabupatenControl.text.isNotEmpty &&
         alamatControl.text.isNotEmpty &&
-        bpjsControl.text.isNotEmpty &&
+        selectRadioBPJS.value.isNotEmpty &&
         namaSuamiControl.text.isNotEmpty &&
         noHPWASuamiControl.text.isNotEmpty &&
         gologanDarah.value.isNotEmpty) {
@@ -122,11 +136,11 @@ class PasienController extends GetxController {
           "kecamatan": kecamatan.value,
           "kabupaten": kabupatenControl.text,
           "alamat": alamatControl.text,
-          "bPJS": bpjsControl.text,
+          "bPJS": selectRadioBPJS.value == 'Ya' ? bpjsControl.text : '',
           "namaSuami": namaSuamiControl.text,
           "noHPWASuami": noHPWASuamiControl.text,
           "golonganDarah": gologanDarah.value,
-          "rhesus": selectRadio.value,
+          "rhesus": selectRadioRhesus.value,
         },
         conflictAlgorithm: ConflictAlgorithm.replace,
       );
@@ -199,6 +213,7 @@ class PasienController extends GetxController {
     namaSuamiControl.text = '';
     noHPWASuamiControl.text = '';
     gologanDarah.value = '';
-    selectRadio.value = '+';
+    selectRadioRhesus.value = '+';
+    selectRadioBPJS.value = '';
   }
 }

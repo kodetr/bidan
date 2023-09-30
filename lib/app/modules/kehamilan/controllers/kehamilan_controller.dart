@@ -19,6 +19,9 @@ class KehamilanController extends GetxController {
 
   final hariPertamaHaidTerakhirController = TextEditingController();
   final hariPerkiraanLahirController = TextEditingController();
+  final riwayatPenyakitController = TextEditingController();
+  final riwayatPenyakitKeluargaController = TextEditingController();
+  final riwayatPrilakuBeresikoController = TextEditingController();
   final bbSebelumHamilController = TextEditingController();
   final tBController = TextEditingController();
   final iMTController = TextEditingController();
@@ -53,9 +56,22 @@ class KehamilanController extends GetxController {
     hariPerkiraanLahirController.text = hariPerkiraanLahir;
     riwayatKomplikasiKehamilandanPersalinanSebelumnya.value =
         rKomplikasiKehamilandanPersalinanSebelumnya;
-    riwayatPenyakit.value = rPenyakit;
-    riwayatPenyakitKeluarga.value = rPenyakitKeluarga;
-    riwayatPrilakuBeresiko.value = rPrilakuBeresiko;
+
+    if (riwayatPenyakit.value == 'Lainnya') {
+      riwayatPenyakitController.text = rPenyakit;
+    } else {
+      riwayatPenyakit.value = rPenyakit;
+    }
+    if (riwayatPenyakit.value == 'Lainnya') {
+      riwayatPenyakitKeluargaController.text = rPenyakitKeluarga;
+    } else {
+      riwayatPenyakitKeluarga.value = rPenyakitKeluarga;
+    }
+    if (riwayatPrilakuBeresiko.value == 'Lainnya') {
+      riwayatPrilakuBeresikoController.text = rPrilakuBeresiko;
+    } else {
+      riwayatPrilakuBeresiko.value = rPrilakuBeresiko;
+    }
 
     bbSebelumHamilController.text = bbSebelumHamil.toString();
     tBController.text = tB.toString();
@@ -89,9 +105,15 @@ class KehamilanController extends GetxController {
           "hariPerkiraanLahir": hariPerkiraanLahirController.text,
           "riwayatKomplikasiKehamilandanPersalinanSebelumnya":
               riwayatKomplikasiKehamilandanPersalinanSebelumnya.value,
-          "riwayatPenyakit": riwayatPenyakit.value,
-          "riwayatPenyakitKeluarga": riwayatPenyakitKeluarga.value,
-          "riwayatPerilakuBerisiko": riwayatPrilakuBeresiko.value,
+          "riwayatPenyakit": riwayatPenyakit.value == 'Lainnya'
+              ? riwayatPenyakitController.text
+              : riwayatPenyakit.value,
+          "riwayatPenyakitKeluarga": riwayatPenyakitKeluarga.value == 'Lainnya'
+              ? riwayatPenyakitKeluargaController.text
+              : riwayatPenyakitKeluarga.value,
+          "riwayatPerilakuBerisiko": riwayatPrilakuBeresiko.value == 'Lainnya'
+              ? riwayatPrilakuBeresikoController.text
+              : riwayatPrilakuBeresiko.value,
           "bbSebelumHamil": bbSebelumHamilController.text,
           "TB": tBController.text,
           "IMT": iMTController.text,
@@ -121,8 +143,11 @@ class KehamilanController extends GetxController {
     hariPerkiraanLahirController.text = '';
     riwayatKomplikasiKehamilandanPersalinanSebelumnya.value = '';
     riwayatPenyakit.value = '';
+    riwayatPenyakitController.text = '';
     riwayatPenyakitKeluarga.value = '';
+    riwayatPenyakitKeluargaController.text = '';
     riwayatPrilakuBeresiko.value = '';
+    riwayatPrilakuBeresikoController.text = '';
     bbSebelumHamilController.text = '0';
     tBController.text = '0';
     iMTController.text = '0';

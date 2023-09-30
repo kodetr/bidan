@@ -21,6 +21,7 @@ class PemantauanController extends GetxController {
   RxString kunjungan = ''.obs;
   final tanggalANCController = TextEditingController();
   RxString diperiksaOleh = ''.obs;
+  final diperiksaOlehController = TextEditingController();
   final namaPemeriksaController = TextEditingController();
   final bBSekarangController = TextEditingController();
   final statusGiziController = TextEditingController();
@@ -35,16 +36,11 @@ class PemantauanController extends GetxController {
   final tinggiFundusUteriController = TextEditingController();
   final jumlahJaninController = TextEditingController();
   RxString komplikasiKehamilanSaatIni = ''.obs;
+  final komplikasiKehamilanSaatIniController = TextEditingController();
   final dilakukanPemeriksaanHBController = TextEditingController();
   final dilakukanPemeriksaanProteinUrinController = TextEditingController();
   final dilakukanPemeriksaanReduksiGulaDarahController =
       TextEditingController();
-
-  // final dilakukanPemeriksaanHIVController = TextEditingController();
-  // final dilakukanPemeriksaanSifilisController = TextEditingController();
-  // final dilakukanPeeriksaanHBsAgController = TextEditingController();
-  // final dilakukanPemeriksaanMalariaController = TextEditingController();
-  // final dilakukanPemeriksaanTBCController = TextEditingController();
 
   final uSGController = TextEditingController();
   final diagnosaController = TextEditingController();
@@ -136,7 +132,11 @@ class PemantauanController extends GetxController {
     trimesterController.text = trimester;
     kunjungan.value = kun;
     tanggalANCController.text = tanggalANC;
-    diperiksaOleh.value = dipOleh;
+    if (diperiksaOleh.value == 'Lainnya') {
+      diperiksaOlehController.text = dipOleh;
+    } else {
+      diperiksaOleh.value = dipOleh;
+    }
     namaPemeriksaController.text = namaPemeriksa;
     bBSekarangController.text = bBSekarang.toString();
     statusGiziController.text = statusGizi.toString();
@@ -150,23 +150,23 @@ class PemantauanController extends GetxController {
     dataPemeriksaanKehamilanController.text = dataPemeriksaanKehamilan;
     tinggiFundusUteriController.text = tinggiFundusUteri.toString();
     jumlahJaninController.text = jumlahJanin.toString();
-    komplikasiKehamilanSaatIni.value = kKehamilanSaatIni;
+
+    if (komplikasiKehamilanSaatIni.value == 'Lainnya') {
+      komplikasiKehamilanSaatIniController.text = kKehamilanSaatIni;
+    } else {
+      komplikasiKehamilanSaatIni.value = kKehamilanSaatIni;
+    }
     dilakukanPemeriksaanHBController.text = dilakukanPemeriksaanHB.toString();
     dilakukanPemeriksaanProteinUrinController.text =
         dilakukanPemeriksaanProteinUrin;
     dilakukanPemeriksaanReduksiGulaDarahController.text =
         dilakukanPemeriksaanReduksiGulaDarah.toString();
 
-    // dilakukanPemeriksaanHIVController.text = dilakukanPemeriksaanHIV;
     selectRadioHIV.value = dilakukanPemeriksaanHIV;
     selectRadioSifilis.value = dilakukanPemeriksaanSifilis;
     selectRadioHBsAg.value = dilakukanPeeriksaanHBsAg;
     selectRadioMalaria.value = dilakukanPemeriksaanMalaria;
     selectRadioTBC.value = dilakukanPemeriksaanTBC;
-    // dilakukanPemeriksaanSifilisController.text = dilakukanPemeriksaanSifilis;
-    // dilakukanPeeriksaanHBsAgController.text = dilakukanPeeriksaanHBsAg;
-    // dilakukanPemeriksaanMalariaController.text = dilakukanPemeriksaanMalaria;
-    // dilakukanPemeriksaanTBCController.text = dilakukanPemeriksaanTBC;
 
     uSGController.text = uSG;
     diagnosaController.text = diagnosa;
@@ -223,7 +223,9 @@ class PemantauanController extends GetxController {
           "trimester": trimesterController.text,
           "kunjungan": kunjungan.value,
           "tanggalANC": tanggalANCController.text,
-          "diperiksaOleh": diperiksaOleh.value,
+          "diperiksaOleh": diperiksaOleh.value == 'Lainnya'
+              ? diperiksaOlehController.text
+              : diperiksaOleh.value,
           "namaPemeriksa": namaPemeriksaController.text,
           "bBSekarang": bBSekarangController.text,
           "statusGizi": statusGiziController.text,
@@ -237,7 +239,10 @@ class PemantauanController extends GetxController {
           "dataPemeriksaanKehamilan": dataPemeriksaanKehamilanController.text,
           "tinggiFundusUteri": tinggiFundusUteriController.text,
           "jumlahJanin": jumlahJaninController.text,
-          "komplikasiKehamilanSaatIni": komplikasiKehamilanSaatIni.value,
+          "komplikasiKehamilanSaatIni":
+              komplikasiKehamilanSaatIni.value == 'Lainnya'
+                  ? komplikasiKehamilanSaatIniController.text
+                  : komplikasiKehamilanSaatIni.value,
           "dilakukanPemeriksaanHB": dilakukanPemeriksaanHBController.text,
           "dilakukanPemeriksaanProteinUrin":
               dilakukanPemeriksaanProteinUrinController.text,
@@ -365,6 +370,7 @@ class PemantauanController extends GetxController {
     kunjungan.value = '';
     tanggalANCController.text = '';
     diperiksaOleh.value = '';
+    diperiksaOlehController.text = '';
     namaPemeriksaController.text = '';
     bBSekarangController.text = '';
     statusGiziController.text = '';
@@ -379,6 +385,7 @@ class PemantauanController extends GetxController {
     tinggiFundusUteriController.text = '';
     jumlahJaninController.text = '';
     komplikasiKehamilanSaatIni.value = '';
+    komplikasiKehamilanSaatIniController.text = '';
     dilakukanPemeriksaanHBController.text = '';
     dilakukanPemeriksaanProteinUrinController.text = '';
     dilakukanPemeriksaanReduksiGulaDarahController.text = '';

@@ -237,6 +237,12 @@ class KehamilanView extends GetView<KehamilanController> {
                         },
                       )),
                     ),
+                    Obx(() => controller.riwayatPenyakit.value == 'Lainnya'
+                        ? CustomFormField(
+                            title: '',
+                            controller: controller.riwayatPenyakitController,
+                          )
+                        : Container()),
                     const SizedBox(
                       height: 16,
                     ),
@@ -311,6 +317,14 @@ class KehamilanView extends GetView<KehamilanController> {
                         },
                       )),
                     ),
+                    Obx(() =>
+                        controller.riwayatPenyakitKeluarga.value == 'Lainnya'
+                            ? CustomFormField(
+                                title: '',
+                                controller: controller
+                                    .riwayatPenyakitKeluargaController,
+                              )
+                            : Container()),
                     const SizedBox(
                       height: 16,
                     ),
@@ -377,6 +391,14 @@ class KehamilanView extends GetView<KehamilanController> {
                         },
                       )),
                     ),
+                    Obx(() =>
+                        controller.riwayatPrilakuBeresiko.value == 'Lainnya'
+                            ? CustomFormField(
+                                title: '',
+                                controller:
+                                    controller.riwayatPrilakuBeresikoController,
+                              )
+                            : Container()),
                     const SizedBox(
                       height: 16,
                     ),

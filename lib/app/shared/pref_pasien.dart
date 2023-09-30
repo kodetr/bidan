@@ -122,6 +122,16 @@ class PrefPasien {
     return pref.getString('bPJS') ?? '';
   }
 
+  static saveSelectBPJS(String input) async {
+    final SharedPreferences pref = await SharedPreferences.getInstance();
+    pref.setString('selectBPJS', input);
+  }
+
+  static readSelectBPJS() async {
+    final SharedPreferences pref = await SharedPreferences.getInstance();
+    return pref.getString('selectBPJS') ?? '';
+  }
+
   static saveNamaSuami(String input) async {
     final SharedPreferences pref = await SharedPreferences.getInstance();
     pref.setString('namaSuami', input);
