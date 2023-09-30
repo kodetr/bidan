@@ -1,14 +1,24 @@
 import 'package:shared_preferences/shared_preferences.dart';
 
 class PrefFormulirPemantauan {
-  static saveIDIbu(int input) async {
+  static saveIDPemantauan(int input) async {
     final SharedPreferences pref = await SharedPreferences.getInstance();
-    pref.setInt('idIbu', input);
+    pref.setInt('idPemantauan', input);
   }
 
-  static readIDIbu() async {
+  static readIDPemantauan() async {
     final SharedPreferences pref = await SharedPreferences.getInstance();
-    return pref.getInt('idIbu') ?? 0;
+    return pref.getInt('idPemantauan') ?? 0;
+  }
+
+  static saveIDPasien(int input) async {
+    final SharedPreferences pref = await SharedPreferences.getInstance();
+    pref.setInt('idPasien', input);
+  }
+
+  static readIDPasien() async {
+    final SharedPreferences pref = await SharedPreferences.getInstance();
+    return pref.getInt('idPasien') ?? 0;
   }
 
   static saveNamaIbu(String input) async {
@@ -372,7 +382,8 @@ class PrefFormulirPemantauan {
   }
 
   static clearAll() async {
-    saveIDIbu(0);
+    saveIDPemantauan(0);
+    saveIDPasien(0);
     saveNamaIbu('');
     saveHPHT('');
     saveHPL('');

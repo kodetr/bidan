@@ -1,5 +1,6 @@
 class FormulirPemantauan {
-  int? idIbu;
+  int? idPemantauan;
+  int? idPasien;
   String? namaIbu;
   String? hPHT;
   String? hPL;
@@ -38,7 +39,8 @@ class FormulirPemantauan {
   String? kesimpulan;
 
   FormulirPemantauan({
-    this.idIbu,
+    this.idPemantauan,
+    this.idPasien,
     this.namaIbu,
     this.hPHT,
     this.hPL,
@@ -78,7 +80,8 @@ class FormulirPemantauan {
   });
 
   FormulirPemantauan.fromJson(Map<String, dynamic> json) {
-    idIbu = json['idIbu'];
+    idPasien = json['idPasien'];
+    idPemantauan = json['idPemantauan'];
     namaIbu = json['namaIbu'];
     hPHT = json['hPHT'];
     hPL = json['hPL'];
@@ -120,7 +123,8 @@ class FormulirPemantauan {
 
   Map<String, dynamic> toJson() {
     final data = <String, dynamic>{};
-    data['idIbu'] = idIbu;
+    data['idPemantauan'] = idPemantauan;
+    data['idPasien'] = idPasien;
     data['namaIbu'] = namaIbu;
     data['hPHT'] = hPHT;
     data['hPL'] = hPL;

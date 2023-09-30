@@ -48,7 +48,7 @@ class PasienController extends GetxController {
   }
 
   Future<void> loadData() async {
-    // var nomorRekamMedis = await PrefPasien.readNomorRekamMedis();
+//  var nomorRekamMedis = await PrefPasien.readNomorRekamMedis();
     var nomorKartuKeluarga = await PrefPasien.readNomorKartuKeluarga();
     var nomorKTPNIK = await PrefPasien.readNomorKTPNIK();
     var namaIbu = await PrefPasien.readNamaIbu();

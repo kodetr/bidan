@@ -356,39 +356,53 @@ class PasienView extends GetView<PasienController> {
                         fontWeight: medium,
                       ),
                     ),
-                    ListTile(
-                      title: Text(
-                        '+',
-                        style: blackTextStyle.copyWith(
-                          fontWeight: regular,
+                    Row(
+                      children: [
+                        SizedBox(
+                          width: 100,
+                          height: 50,
+                          child: ListTile(
+                            title: Text(
+                              '+',
+                              style: blackTextStyle.copyWith(
+                                fontWeight: regular,
+                              ),
+                            ),
+                            leading: Obx(
+                              () => Radio(
+                                activeColor: purpleColor,
+                                value: controller.rhesus[0],
+                                groupValue: controller.selectRadio.value,
+                                onChanged: (value) {
+                                  controller.onClickRadio(value);
+                                },
+                              ),
+                            ),
+                          ),
                         ),
-                      ),
-                      leading: Obx(
-                        () => Radio(
-                          value: controller.rhesus[0],
-                          groupValue: controller.selectRadio.value,
-                          onChanged: (value) {
-                            controller.onClickRadio(value);
-                          },
+                        SizedBox(
+                          width: 100,
+                          height: 50,
+                          child: ListTile(
+                            title: Text(
+                              '-',
+                              style: blackTextStyle.copyWith(
+                                fontWeight: regular,
+                              ),
+                            ),
+                            leading: Obx(
+                              () => Radio(
+                                activeColor: purpleColor,
+                                value: controller.rhesus[1],
+                                groupValue: controller.selectRadio.value,
+                                onChanged: (value) {
+                                  controller.onClickRadio(value);
+                                },
+                              ),
+                            ),
+                          ),
                         ),
-                      ),
-                    ),
-                    ListTile(
-                      title: Text(
-                        '-',
-                        style: blackTextStyle.copyWith(
-                          fontWeight: regular,
-                        ),
-                      ),
-                      leading: Obx(
-                        () => Radio(
-                          value: controller.rhesus[1],
-                          groupValue: controller.selectRadio.value,
-                          onChanged: (value) {
-                            controller.onClickRadio(value);
-                          },
-                        ),
-                      ),
+                      ],
                     ),
                     const SizedBox(
                       height: 30,

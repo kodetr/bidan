@@ -388,8 +388,9 @@ class KehamilanView extends GetView<KehamilanController> {
                       onChanged: (value) async {
                         if (value != "") {
                           int bb = int.parse(value);
-                          double tb = int.parse(value) / 100;
-                          double imt = bb / (tb * tb);
+                          double tb =
+                              double.parse(controller.tBController.text);
+                          double imt = bb / ((tb / 100) * (tb / 100));
                           controller.iMTController.text =
                               imt.ceilToDouble().toString();
 
@@ -413,8 +414,8 @@ class KehamilanView extends GetView<KehamilanController> {
                         if (value != "") {
                           int bb = int.parse(
                               controller.bbSebelumHamilController.text);
-                          double tb = double.parse(value) / 100;
-                          double imt = bb / (tb * tb);
+                          double tb = double.parse(value);
+                          double imt = bb / ((tb / 100) * (tb / 100));
                           controller.iMTController.text =
                               imt.ceilToDouble().toString();
 

@@ -8,6 +8,7 @@ abstract class Routes {
   static const KEHAMILAN = _Paths.KEHAMILAN;
   static const KEHAMILANLIST = _Paths.KEHAMILANLIST;
   static const PEMANTAUAN = _Paths.PEMANTAUAN;
+  static const PEMANTAUANLIST = _Paths.PEMANTAUANLIST;
   static const PERSALINAN = _Paths.PERSALINAN;
 }
 
@@ -19,5 +20,6 @@ abstract class _Paths {
   static const KEHAMILAN = '/kehamilan';
   static const KEHAMILANLIST = '/kehamilanlist';
   static const PEMANTAUAN = '/pemantauan';
+  static const PEMANTAUANLIST = '/pemantauanlist';
   static const PERSALINAN = '/persalinan';
 }

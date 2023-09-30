@@ -97,7 +97,7 @@ class PasienListView extends GetView<PasienListController> {
                           itemCount: controller.all.length,
                           itemBuilder: (context, index) {
                             Pasien pasien = controller.all[index];
-                            return ResultItem(
+                            return ResultItemFormPemantauan(
                               imageUrl: 'assets/img_friend1.png',
                               name: '${pasien.namaIbu}',
                               phone: '${pasien.noHPNoWa}',
@@ -107,7 +107,7 @@ class PasienListView extends GetView<PasienListController> {
                                     builder: (context) {
                                       return dialogOption(
                                         context,
-                                        pasien.nomorRekamMedis!,
+                                        pasien,
                                       );
                                     });
                               },
@@ -121,7 +121,7 @@ class PasienListView extends GetView<PasienListController> {
     );
   }
 
-  dialogOption(BuildContext context, int idPasien) {
+  dialogOption(BuildContext context, Pasien pasien) {
     return AlertDialog(
       backgroundColor: Colors.transparent,
       insetPadding: EdgeInsets.zero,
@@ -153,7 +153,7 @@ class PasienListView extends GetView<PasienListController> {
                 ),
                 IconButton(
                   onPressed: () {
-                    showAlertDialog(context, idPasien);
+                    showAlertDialog(context, pasien.nomorRekamMedis!);
                   },
                   icon: const Icon(Icons.delete, size: 20),
                 ),
@@ -170,17 +170,17 @@ class PasienListView extends GetView<PasienListController> {
                   iconUrl: 'assets/ic_reward.png',
                   title: 'Kehamilan',
                   onTap: () async {
-                    Get.toNamed(
-                      Routes.KEHAMILANLIST,
-                    );
-                    await PrefPasien.saveIDPasien(idPasien);
+                    Get.toNamed(Routes.KEHAMILANLIST);
+                    await PrefPasien.saveIDPasien(pasien.nomorRekamMedis!);
                   },
                 ),
                 PasienServiceItem(
                   iconUrl: 'assets/ic_reward.png',
                   title: 'Pemantauan',
-                  onTap: () {
-                    Get.toNamed(Routes.PEMANTAUAN);
+                  onTap: () async {
+                    // Get.toNamed(Routes.PEMANTAUAN, arguments: pasien);
+                    Get.toNamed(Routes.PEMANTAUANLIST);
+                    await PrefPasien.saveIDPasien(pasien.nomorRekamMedis!);
                   },
                 ),
                 PasienServiceItem(

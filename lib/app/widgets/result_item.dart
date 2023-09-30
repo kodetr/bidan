@@ -72,6 +72,77 @@ class ResultItem extends StatelessWidget {
   }
 }
 
+class ResultItemFormPemantauan extends StatelessWidget {
+  final String imageUrl;
+  final String name;
+  final String phone;
+  final VoidCallback? onTap;
+
+  const ResultItemFormPemantauan({
+    super.key,
+    required this.imageUrl,
+    required this.name,
+    required this.phone,
+    this.onTap,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return GestureDetector(
+      onTap: onTap,
+      child: Container(
+        width: 155,
+        height: 172,
+        padding: const EdgeInsets.symmetric(
+          horizontal: 14,
+          vertical: 14,
+        ),
+        decoration: BoxDecoration(
+          color: whiteColor,
+          borderRadius: BorderRadius.circular(20),
+          border: Border.all(
+            width: 2,
+            color: whiteColor,
+          ),
+        ),
+        child: Column(
+          children: [
+            Container(
+              width: 70,
+              height: 70,
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                image: DecorationImage(
+                  image: AssetImage(
+                    imageUrl,
+                  ),
+                ),
+              ),
+            ),
+            const SizedBox(
+              height: 13,
+            ),
+            Text(
+              name,
+              style: blackTextStyle.copyWith(
+                fontSize: 16,
+                fontWeight: medium,
+              ),
+            ),
+            const SizedBox(
+              height: 2,
+            ),
+            Text(
+              phone,
+              style: greyTextStyle.copyWith(fontSize: 12),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
 class ResultKehamilan extends StatelessWidget {
   final String? hariPertamaHaidTerakhir;
   final String? hariPerkiraanLahir;

@@ -134,6 +134,9 @@ class PrefKehamilan {
     return pref.getInt('anakHidup') ?? 0;
   }
 
+// -----------------------------------------------------------------------------
+//                                 PARAMETER
+// -----------------------------------------------------------------------------
   static saveIdPasien(int input) async {
     final SharedPreferences pref = await SharedPreferences.getInstance();
     pref.setInt('IdPasien', input);
@@ -143,6 +146,7 @@ class PrefKehamilan {
     final SharedPreferences pref = await SharedPreferences.getInstance();
     return pref.getInt('IdPasien') ?? 0;
   }
+// -----------------------------------------------------------------------------
 
   static clearAll() async {
     saveHariPertamaHaidTerakhir('');
