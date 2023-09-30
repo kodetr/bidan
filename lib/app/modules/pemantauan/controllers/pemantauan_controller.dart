@@ -12,7 +12,7 @@ class PemantauanController extends GetxController {
 
   RxBool isLoading = false.obs;
 
-  final idIbuController = TextEditingController();
+  final idPasienController = TextEditingController();
   final namaIbuController = TextEditingController();
   final hPHTController = TextEditingController();
   final hPLController = TextEditingController();
@@ -211,7 +211,7 @@ class PemantauanController extends GetxController {
       await db.insert(
         'tbl_form_pemantauan',
         {
-          "idIbu": idIbuController.text,
+          "idPasien": idPasienController.text,
           "namaIbu": namaIbuController.text,
           "hPHT": hPHTController.text,
           "hPL": hPLController.text,
@@ -285,7 +285,7 @@ class PemantauanController extends GetxController {
     );
 
     for (var element in resultPasien) {
-      idIbuController.text = element['nomorRekamMedis'].toString();
+      idPasienController.text = element['nomorRekamMedis'].toString();
       namaIbuController.text = element['namaIbu'];
     }
 
@@ -362,7 +362,7 @@ class PemantauanController extends GetxController {
 
   clear() {
     PrefFormulirPemantauan.clearAll();
-    idIbuController.text = '';
+    idPasienController.text = '';
     namaIbuController.text = '';
     hPHTController.text = '';
     hPLController.text = '';

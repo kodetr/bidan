@@ -43,11 +43,11 @@ class PersalinanView extends GetView<PersalinanController> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     CustomFormField(
-                      title: 'ID Ibu',
-                      controller: controller.idIbuController,
+                      title: 'ID Pasien',
+                      controller: controller.idPasienController,
                       readOnly: true,
                       onChanged: (value) async {
-                        PrefPersalinan.saveIDIbu(value);
+                        PrefPersalinan.saveIDPasien(value);
                       },
                     ),
                     const SizedBox(

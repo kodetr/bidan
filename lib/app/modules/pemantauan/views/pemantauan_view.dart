@@ -45,7 +45,7 @@ class PemantauanView extends GetView<PemantauanController> {
                   children: [
                     CustomFormField(
                       title: 'ID Ibu',
-                      controller: controller.idIbuController,
+                      controller: controller.idPasienController,
                       readOnly: true,
                       onChanged: (value) async {
                         PrefFormulirPemantauan.saveIDPasien(value);

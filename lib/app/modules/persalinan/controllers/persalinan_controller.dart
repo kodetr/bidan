@@ -5,12 +5,13 @@ import 'package:flutter/widgets.dart';
 import 'package:get/get.dart';
 import 'package:sqflite/sqflite.dart';
 
+// share pref persalinan harus diubah karenakan sama key sama form pemantauan
 class PersalinanController extends GetxController {
   DatabaseManager database = DatabaseManager.instance;
 
   RxBool isLoading = false.obs;
 
-  final idIbuController = TextEditingController();
+  final idPasienController = TextEditingController();
   final namaIbuController = TextEditingController();
   final tekananDarahSisController = TextEditingController();
   final tekananDarahDiasController = TextEditingController();
@@ -47,7 +48,7 @@ class PersalinanController extends GetxController {
   }
 
   Future<void> loadData() async {
-    var idIbu = await PrefPersalinan.readIDIbu();
+    var idPasien = await PrefPersalinan.readIDPasien();
     var namaIbu = await PrefPersalinan.readNamaIbu();
     var tekananDarahSis = await PrefPersalinan.readTekananDarahSis();
     var tekananDarahDias = await PrefPersalinan.readTekananDarahDias();
@@ -81,14 +82,14 @@ class PersalinanController extends GetxController {
     var nifas = await PrefPersalinan.readNifas();
     var kesimpulan = await PrefPersalinan.readKesimpulan();
 
-    idIbuController.text = idIbu.toString();
+    idPasienController.text = idPasien.toString();
     namaIbuController.text = namaIbu;
     tekananDarahSisController.text = tekananDarahSis.toString();
     tekananDarahDiasController.text = tekananDarahDias.toString();
     suhuController.text = suhu.toString();
     nadiController.text = nadi.toString();
     respiratoryRateController.text = respiratoryRate.toString();
-    usiaKehamilanController.text = usiaKehamilan.toString();
+    usiaKehamilanController.text = usiaKehamilan;
     usiaKehamilanMenurutHPHTController.text =
         usiaKehamilanMenurutHPHT.toString();
     tinggiFundusUteriController.text = tinggiFundusUteri.toString();
@@ -144,7 +145,7 @@ class PersalinanController extends GetxController {
       await db.insert(
         'tbl_persalinan',
         {
-          "idIbu": idIbuController.text,
+          "idPasien": idPasienController.text,
           "namaIbu": namaIbuController.text,
           "tekananDarahSis": tekananDarahSisController.text,
           "tekananDarahDias": tekananDarahDiasController.text,
@@ -191,7 +192,7 @@ class PersalinanController extends GetxController {
 
   clear() {
     PrefPersalinan.clearAll();
-    idIbuController.text = '';
+    idPasienController.text = '';
     namaIbuController.text = '';
     tekananDarahSisController.text = '';
     tekananDarahDiasController.text = '';

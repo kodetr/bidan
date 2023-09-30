@@ -40,42 +40,42 @@ class PemantauanListView extends GetView<PemantauanListController> {
             );
           }
           return Container(
-            margin:
-                const EdgeInsets.only(left: 25, right: 25, bottom: 10, top: 10),
-            child: Obx(
-              () => (controller.all.isEmpty)
-                  ? const Center(
-                      child: Text("Tidak ada data"),
-                    )
-                  : ListView.builder(
-                      scrollDirection: Axis.vertical,
-                      shrinkWrap: true,
-                      itemCount: controller.all.length,
-                      itemBuilder: (context, index) {
-                        Kehamilan k = controller.all[index];
-                        return ResultKehamilan(
-                          hariPertamaHaidTerakhir: k.hariPertamaHaidTerakhir,
-                          hariPerkiraanLahir: k.hariPerkiraanLahir,
-                          riwayatKomplikasiKehamilandanPersalinanSebelumnya: k
-                              .riwayatKomplikasiKehamilandanPersalinanSebelumnya,
-                          riwayatPenyakit: k.riwayatPenyakit,
-                          riwayatPenyakitKeluarga: k.riwayatPenyakitKeluarga,
-                          riwayatPerilakuBerisiko: k.riwayatPerilakuBerisiko,
-                          bbSebelumHamil: k.bbSebelumHamil,
-                          TB: k.tB,
-                          IMT: k.iMT,
-                          Kehamilan: k.kehamilan,
-                          persalinan: k.persalinan,
-                          keguguran: k.keguguran,
-                          anakHidup: k.anakHidup,
-                          onTap: () {
-                            showOptionDialog(context);
-                          },
-                        );
-                      },
-                    ),
-            ),
-          );
+              // margin:
+              //     const EdgeInsets.only(left: 25, right: 25, bottom: 10, top: 10),
+              // child: Obx(
+              //   () => (controller.all.isEmpty)
+              //       ? const Center(
+              //           child: Text("Tidak ada data"),
+              //         )
+              //       : ListView.builder(
+              //           scrollDirection: Axis.vertical,
+              //           shrinkWrap: true,
+              //           itemCount: controller.all.length,
+              //           itemBuilder: (context, index) {
+              //             Kehamilan k = controller.all[index];
+              //             return ResultKehamilan(
+              //               hariPertamaHaidTerakhir: k.hariPertamaHaidTerakhir,
+              //               hariPerkiraanLahir: k.hariPerkiraanLahir,
+              //               riwayatKomplikasiKehamilandanPersalinanSebelumnya: k
+              //                   .riwayatKomplikasiKehamilandanPersalinanSebelumnya,
+              //               riwayatPenyakit: k.riwayatPenyakit,
+              //               riwayatPenyakitKeluarga: k.riwayatPenyakitKeluarga,
+              //               riwayatPerilakuBerisiko: k.riwayatPerilakuBerisiko,
+              //               bbSebelumHamil: k.bbSebelumHamil,
+              //               TB: k.tB,
+              //               IMT: k.iMT,
+              //               Kehamilan: k.kehamilan,
+              //               persalinan: k.persalinan,
+              //               keguguran: k.keguguran,
+              //               anakHidup: k.anakHidup,
+              //               onTap: () {
+              //                 showOptionDialog(context);
+              //               },
+              //             );
+              //           },
+              //         ),
+              // ),
+              );
         });
   }
 

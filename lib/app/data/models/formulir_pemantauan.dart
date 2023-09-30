@@ -21,7 +21,7 @@ class FormulirPemantauan {
   int? map;
   String? dataPemeriksaanKehamilan;
   int? tinggiFundusUteri;
-  int? jumlahJanin;
+  String? jumlahJanin;
   String? komplikasiKehamilanSaatIni;
   int? dilakukanPemeriksaanHB;
   String? dilakukanPemeriksaanProteinUrin;

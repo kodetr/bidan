@@ -1,14 +1,14 @@
 import 'package:shared_preferences/shared_preferences.dart';
 
 class PrefPersalinan {
-  static saveIDIbu(int input) async {
+  static saveIDPasien(int input) async {
     final SharedPreferences pref = await SharedPreferences.getInstance();
-    pref.setInt('idIbu', input);
+    pref.setInt('idPasien', input);
   }
 
-  static readIDIbu() async {
+  static readIDPasien() async {
     final SharedPreferences pref = await SharedPreferences.getInstance();
-    return pref.getInt('idIbu') ?? 0;
+    return pref.getInt('idPasien') ?? 0;
   }
 
   static saveNamaIbu(String input) async {
@@ -71,14 +71,14 @@ class PrefPersalinan {
     return pref.getInt('respiratoryRate') ?? 0;
   }
 
-  static saveUsiaKehamilan(int input) async {
+  static saveUsiaKehamilan(String input) async {
     final SharedPreferences pref = await SharedPreferences.getInstance();
-    pref.setInt('usiaKehamilan', input);
+    pref.setString('usiaKehamilan', input);
   }
 
   static readUsiaKehamilan() async {
     final SharedPreferences pref = await SharedPreferences.getInstance();
-    return pref.getInt('usiaKehamilan') ?? 0;
+    return pref.getString('usiaKehamilan') ?? '';
   }
 
   static saveUsiaKehamilanMenurutHPHT(int input) async {
@@ -292,14 +292,14 @@ class PrefPersalinan {
   }
 
   static clearAll() async {
-    saveIDIbu(0);
+    saveIDPasien(0);
     saveNamaIbu('');
     saveTekananDarahSis(0);
     saveTekananDarahDias(0);
     saveSuhu(0);
     saveNadi(0);
     saveRespiratoryRate(0);
-    saveUsiaKehamilan(0);
+    saveUsiaKehamilan('');
     saveUsiaKehamilanMenurutHPHT(0);
     saveTinggiFundusUteri(0);
     saveDetakJantung(0);
