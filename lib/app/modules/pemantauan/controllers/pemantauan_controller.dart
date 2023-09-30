@@ -38,7 +38,6 @@ class PemantauanController extends GetxController {
   RxString komplikasiKehamilanSaatIni = ''.obs;
   final komplikasiKehamilanSaatIniController = TextEditingController();
   final dilakukanPemeriksaanHBController = TextEditingController();
-  final dilakukanPemeriksaanProteinUrinController = TextEditingController();
   final dilakukanPemeriksaanReduksiGulaDarahController =
       TextEditingController();
 
@@ -49,11 +48,13 @@ class PemantauanController extends GetxController {
   final kunjunganUlangController = TextEditingController();
   final kesimpulanController = TextEditingController();
 
+  final RxList<String> ProteinUrin = ["+", "-"].obs;
   final RxList<String> HIV = ["+", "-"].obs;
   final RxList<String> Sifilis = ["+", "-"].obs;
   final RxList<String> HBsAg = ["+", "-"].obs;
   final RxList<String> Malaria = ["+", "-"].obs;
   final RxList<String> TBC = ["+", "-"].obs;
+  RxString selectRadioProteinUrin = ''.obs;
   RxString selectRadioHIV = ''.obs;
   RxString selectRadioSifilis = ''.obs;
   RxString selectRadioHBsAg = ''.obs;
@@ -157,8 +158,7 @@ class PemantauanController extends GetxController {
       komplikasiKehamilanSaatIni.value = kKehamilanSaatIni;
     }
     dilakukanPemeriksaanHBController.text = dilakukanPemeriksaanHB.toString();
-    dilakukanPemeriksaanProteinUrinController.text =
-        dilakukanPemeriksaanProteinUrin;
+    selectRadioProteinUrin.value = dilakukanPemeriksaanProteinUrin;
     dilakukanPemeriksaanReduksiGulaDarahController.text =
         dilakukanPemeriksaanReduksiGulaDarah.toString();
 
@@ -179,7 +179,7 @@ class PemantauanController extends GetxController {
     await usiaKehamilandanTrimester();
   }
 
-  add(BuildContext context) async {
+  Future<void> add(BuildContext context) async {
     if (kunjungan.value.isNotEmpty &&
         tanggalANCController.text.isNotEmpty &&
         diperiksaOleh.value.isNotEmpty &&
@@ -192,13 +192,12 @@ class PemantauanController extends GetxController {
         suhuBadanController.text.isNotEmpty &&
         tekananDarahSisController.text.isNotEmpty &&
         tekananDarahDiasController.text.isNotEmpty &&
-        mapController.text.isNotEmpty &&
         dataPemeriksaanKehamilanController.text.isNotEmpty &&
         tinggiFundusUteriController.text.isNotEmpty &&
         jumlahJanin.value.isNotEmpty &&
         komplikasiKehamilanSaatIni.isNotEmpty &&
         dilakukanPemeriksaanHBController.text.isNotEmpty &&
-        dilakukanPemeriksaanProteinUrinController.text.isNotEmpty &&
+        selectRadioProteinUrin.value.isNotEmpty &&
         dilakukanPemeriksaanReduksiGulaDarahController.text.isNotEmpty &&
         selectRadioHIV.value.isNotEmpty &&
         selectRadioSifilis.value.isNotEmpty &&
@@ -206,10 +205,7 @@ class PemantauanController extends GetxController {
         selectRadioMalaria.value.isNotEmpty &&
         selectRadioTBC.value.isNotEmpty &&
         uSGController.text.isNotEmpty &&
-        diagnosaController.text.isNotEmpty &&
-        faktorRisikoPreeklampsiaController.text.isNotEmpty &&
-        faktorRisikoKehamilanController.text.isNotEmpty &&
-        kunjunganUlangController.text.isNotEmpty) {
+        diagnosaController.text.isNotEmpty) {
       isLoading.value = true;
       Database db = await database.db;
       await db.insert(
@@ -244,15 +240,14 @@ class PemantauanController extends GetxController {
                   ? komplikasiKehamilanSaatIniController.text
                   : komplikasiKehamilanSaatIni.value,
           "dilakukanPemeriksaanHB": dilakukanPemeriksaanHBController.text,
-          "dilakukanPemeriksaanProteinUrin":
-              dilakukanPemeriksaanProteinUrinController.text,
+          "dilakukanPemeriksaanProteinUrin": selectRadioProteinUrin.value,
           "dilakukanPemeriksaanReduksiGulaDarah":
               dilakukanPemeriksaanReduksiGulaDarahController.text,
           "dilakukanPemeriksaanHIV": selectRadioHIV.value,
           "dilakukanPemeriksaanSifilis": selectRadioSifilis.value,
           "dilakukanPeeriksaanHBsAg": selectRadioHBsAg.value,
           "dilakukanPemeriksaanMalaria": selectRadioMalaria.value,
-          "dilakukanPemeriksaanTBC": selectRadioTBC,
+          "dilakukanPemeriksaanTBC": selectRadioTBC.value,
           "uSG": uSGController.text,
           "diagnosa": diagnosaController.text,
           "faktorRisikoPreeklampsia": faktorRisikoPreeklampsiaController.text,
@@ -329,6 +324,12 @@ class PemantauanController extends GetxController {
     }
   }
 
+  onClickRadioProteinUrin(value) {
+    selectRadioProteinUrin.value = value;
+    PrefFormulirPemantauan.saveDilakukanPemeriksaanProteinUrin(value);
+    update();
+  }
+
   onClickRadioHIV(value) {
     selectRadioHIV.value = value;
     PrefFormulirPemantauan.saveDilakukanPemeriksaanHIV(value);
@@ -387,7 +388,7 @@ class PemantauanController extends GetxController {
     komplikasiKehamilanSaatIni.value = '';
     komplikasiKehamilanSaatIniController.text = '';
     dilakukanPemeriksaanHBController.text = '';
-    dilakukanPemeriksaanProteinUrinController.text = '';
+    selectRadioProteinUrin.value = '';
     dilakukanPemeriksaanReduksiGulaDarahController.text = '';
 
     selectRadioHIV.value = '';

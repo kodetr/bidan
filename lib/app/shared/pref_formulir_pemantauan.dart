@@ -251,14 +251,14 @@ class PrefFormulirPemantauan {
     return pref.getInt('dilakukanPemeriksaanHB') ?? 0;
   }
 
-  static saveDilakukanPemeriksaanProteinUrin(int input) async {
+  static saveDilakukanPemeriksaanProteinUrin(String input) async {
     final SharedPreferences pref = await SharedPreferences.getInstance();
-    pref.setInt('dilakukanPemeriksaanProteinUrin', input);
+    pref.setString('dilakukanPemeriksaanProteinUrin', input);
   }
 
   static readDilakukanPemeriksaanProteinUrin() async {
     final SharedPreferences pref = await SharedPreferences.getInstance();
-    return pref.getInt('dilakukanPemeriksaanProteinUrin') ?? '';
+    return pref.getString('dilakukanPemeriksaanProteinUrin') ?? '';
   }
 
   static saveDilakukanPemeriksaanReduksiGulaDarah(int input) async {
@@ -407,7 +407,7 @@ class PrefFormulirPemantauan {
     saveJumlahJanin('');
     saveKomplikasiKehamilanSaatIni('');
     saveDilakukanPemeriksaanHB(0);
-    saveDilakukanPemeriksaanProteinUrin(0);
+    saveDilakukanPemeriksaanProteinUrin('');
     saveDilakukanPemeriksaanReduksiGulaDarah(0);
     saveDilakukanPemeriksaanHIV('');
     saveDilakukanPemeriksaanSifilis('');

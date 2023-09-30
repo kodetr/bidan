@@ -437,6 +437,8 @@ class PemantauanView extends GetView<PemantauanController> {
                               hasil.ceilToDouble().toString();
                           PrefFormulirPemantauan.saveTekananDarahSis(
                               int.parse(value));
+
+                          PrefFormulirPemantauan.saveMap(hasil.ceilToDouble());
                         } else {
                           controller.mapController.text = "0";
                           PrefFormulirPemantauan.saveTekananDarahSis(0);
@@ -461,6 +463,8 @@ class PemantauanView extends GetView<PemantauanController> {
                               hasil.ceilToDouble().toString();
                           PrefFormulirPemantauan.saveTekananDarahDias(
                               int.parse(value));
+
+                          PrefFormulirPemantauan.saveMap(hasil.ceilToDouble());
                         } else {
                           controller.mapController.text = "0";
                           PrefFormulirPemantauan.saveTekananDarahDias(0);
@@ -475,9 +479,6 @@ class PemantauanView extends GetView<PemantauanController> {
                       controller: controller.mapController,
                       inputType: TextInputType.number,
                       readOnly: true,
-                      onChanged: (value) async {
-                        PrefFormulirPemantauan.saveMap(double.parse(value));
-                      },
                     ),
                     const SizedBox(
                       height: 16,
@@ -662,17 +663,61 @@ class PemantauanView extends GetView<PemantauanController> {
                     const SizedBox(
                       height: 16,
                     ),
-                    CustomFormField(
-                      title: 'Dilakukan Pemeriksaan Protein Urin',
-                      controller:
-                          controller.dilakukanPemeriksaanProteinUrinController,
-                      onChanged: (value) async {
-                        if (value != '') {
-                          PrefFormulirPemantauan
-                              .saveDilakukanPemeriksaanProteinUrin(
-                                  int.parse(value));
-                        }
-                      },
+                    Text(
+                      'Dilakukan Pemeriksaan Protein Urin',
+                      style: blackTextStyle.copyWith(
+                        fontWeight: medium,
+                      ),
+                    ),
+                    Row(
+                      children: [
+                        SizedBox(
+                          width: 100,
+                          height: 50,
+                          child: ListTile(
+                            title: Text(
+                              '+',
+                              style: blackTextStyle.copyWith(
+                                fontWeight: regular,
+                              ),
+                            ),
+                            leading: Obx(
+                              () => Radio(
+                                activeColor: purpleColor,
+                                value: controller.ProteinUrin[0],
+                                groupValue:
+                                    controller.selectRadioProteinUrin.value,
+                                onChanged: (value) {
+                                  controller.onClickRadioProteinUrin(value);
+                                },
+                              ),
+                            ),
+                          ),
+                        ),
+                        SizedBox(
+                          width: 100,
+                          height: 50,
+                          child: ListTile(
+                            title: Text(
+                              '-',
+                              style: blackTextStyle.copyWith(
+                                fontWeight: regular,
+                              ),
+                            ),
+                            leading: Obx(
+                              () => Radio(
+                                activeColor: purpleColor,
+                                value: controller.ProteinUrin[1],
+                                groupValue:
+                                    controller.selectRadioProteinUrin.value,
+                                onChanged: (value) {
+                                  controller.onClickRadioProteinUrin(value);
+                                },
+                              ),
+                            ),
+                          ),
+                        ),
+                      ],
                     ),
                     const SizedBox(
                       height: 16,
@@ -1050,7 +1095,7 @@ class PemantauanView extends GetView<PemantauanController> {
                             : "Tunggu...",
                         onPressed: () async {
                           if (controller.isLoading.isFalse) {
-                            controller.add(context);
+                            await controller.add(context);
                           }
                         },
                       ),
