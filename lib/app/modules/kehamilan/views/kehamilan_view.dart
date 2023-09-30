@@ -141,7 +141,6 @@ class KehamilanView extends GetView<KehamilanController> {
                           'Preeklampsia',
                           'Eklampsia',
                           'Infeksi',
-                          'Minggu',
                           'DM',
                           'Gagal Jantung',
                         ].map((value) {

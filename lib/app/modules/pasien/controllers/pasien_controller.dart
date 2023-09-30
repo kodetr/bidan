@@ -161,7 +161,6 @@ class PasienController extends GetxController {
       allKecamatan.clear();
       allKecamatan.refresh();
     }
-    await getAllDesa();
   }
 
   Future<void> getAllDesa() async {
@@ -181,18 +180,6 @@ class PasienController extends GetxController {
         allDesa.refresh();
       }
     }
-    // else {
-    //   List<Map<String, dynamic>> data = await db.query(
-    //     "tbl_desa",
-    //   );
-    //   if (data.isNotEmpty) {
-    //     allDesa(Desa.toJsonList(data));
-    //     allDesa.refresh();
-    //   } else {
-    //     allDesa.clear();
-    //     allDesa.refresh();
-    //   }
-    // }
   }
 
   clear() {

@@ -200,6 +200,8 @@ class PasienView extends GetView<PasienController> {
                     const SizedBox(
                       height: 8,
                     ),
+
+                    // belum bisa milih
                     InputDecorator(
                       decoration: const InputDecoration(
                         border: OutlineInputBorder(
@@ -209,40 +211,38 @@ class PasienView extends GetView<PasienController> {
                         ),
                       ),
                       child: DropdownButtonHideUnderline(
-                        child: FutureBuilder(
-                            future: controller.getAllDesa(),
-                            builder: (context, snapshot) => DropdownButton(
-                                  hint: Obx(
-                                    () => controller.desa.value.isEmpty
-                                        ? Text(
-                                            'Pilih..',
-                                            style: blackTextStyle.copyWith(
-                                              fontWeight: medium,
-                                            ),
-                                          )
-                                        : Text(
-                                            controller.desa.value,
-                                            style: blackTextStyle.copyWith(
-                                              fontWeight: medium,
-                                            ),
-                                          ),
+                        child: Obx(
+                          () => DropdownButton(
+                            hint: controller.desa.value.isEmpty
+                                ? Text(
+                                    'Pilih..',
+                                    style: blackTextStyle.copyWith(
+                                      fontWeight: medium,
+                                    ),
+                                  )
+                                : Text(
+                                    controller.desa.value,
+                                    style: blackTextStyle.copyWith(
+                                      fontWeight: medium,
+                                    ),
                                   ),
-                                  isDense: true,
-                                  isExpanded: true,
-                                  items: controller.allDesa.map((value) {
-                                    return DropdownMenuItem(
-                                      value: value.desa,
-                                      child: Text(
-                                        value.desa!,
-                                        style: blackTextStyle.copyWith(
-                                            fontWeight: medium),
-                                      ),
-                                    );
-                                  }).toList(),
-                                  onChanged: (value) async {
-                                    PrefPasien.saveDesa(value.toString());
-                                  },
-                                )),
+                            isDense: true,
+                            isExpanded: true,
+                            items: controller.allDesa.map((value) {
+                              return DropdownMenuItem(
+                                value: value.desa,
+                                child: Text(
+                                  value.desa!,
+                                  style: blackTextStyle.copyWith(
+                                      fontWeight: medium),
+                                ),
+                              );
+                            }).toList(),
+                            onChanged: (value) async {
+                              PrefPasien.saveDesa(value.toString());
+                            },
+                          ),
+                        ),
                       ),
                     ),
                     const SizedBox(
