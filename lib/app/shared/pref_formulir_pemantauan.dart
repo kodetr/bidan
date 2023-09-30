@@ -161,14 +161,14 @@ class PrefFormulirPemantauan {
     return pref.getInt('respiratoryRate') ?? 0;
   }
 
-  static saveSuhuBadan(int input) async {
+  static saveSuhuBadan(double input) async {
     final SharedPreferences pref = await SharedPreferences.getInstance();
-    pref.setInt('suhuBadan', input);
+    pref.setDouble('suhuBadan', input);
   }
 
   static readSuhuBadan() async {
     final SharedPreferences pref = await SharedPreferences.getInstance();
-    return pref.getInt('suhuBadan') ?? 0;
+    return pref.getDouble('suhuBadan') ?? 0;
   }
 
   static saveTekananDarahSis(int input) async {
@@ -221,14 +221,14 @@ class PrefFormulirPemantauan {
     return pref.getInt('tinggiFundusUteri') ?? 0;
   }
 
-  static saveJumlahJanin(int input) async {
+  static saveJumlahJanin(String input) async {
     final SharedPreferences pref = await SharedPreferences.getInstance();
-    pref.setInt('jumlahJanin', input);
+    pref.setString('jumlahJanin', input);
   }
 
   static readJumlahJanin() async {
     final SharedPreferences pref = await SharedPreferences.getInstance();
-    return pref.getInt('jumlahJanin') ?? 0;
+    return pref.getString('jumlahJanin') ?? '';
   }
 
   static saveKomplikasiKehamilanSaatIni(String input) async {
@@ -404,7 +404,7 @@ class PrefFormulirPemantauan {
     saveMap(0);
     saveDataPemeriksaanKehamilan('');
     saveTinggiFundusUteri(0);
-    saveJumlahJanin(0);
+    saveJumlahJanin('');
     saveKomplikasiKehamilanSaatIni('');
     saveDilakukanPemeriksaanHB(0);
     saveDilakukanPemeriksaanProteinUrin(0);

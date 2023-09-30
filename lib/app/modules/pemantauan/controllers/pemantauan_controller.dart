@@ -34,7 +34,7 @@ class PemantauanController extends GetxController {
   final mapController = TextEditingController();
   final dataPemeriksaanKehamilanController = TextEditingController();
   final tinggiFundusUteriController = TextEditingController();
-  final jumlahJaninController = TextEditingController();
+  RxString jumlahJanin = ''.obs;
   RxString komplikasiKehamilanSaatIni = ''.obs;
   final komplikasiKehamilanSaatIniController = TextEditingController();
   final dilakukanPemeriksaanHBController = TextEditingController();
@@ -93,7 +93,7 @@ class PemantauanController extends GetxController {
         await PrefFormulirPemantauan.readDataPemeriksaanKehamilan();
     var tinggiFundusUteri =
         await PrefFormulirPemantauan.readTinggiFundusUteri();
-    var jumlahJanin = await PrefFormulirPemantauan.readJumlahJanin();
+    var jJanin = await PrefFormulirPemantauan.readJumlahJanin();
     var kKehamilanSaatIni =
         await PrefFormulirPemantauan.readKomplikasiKehamilanSaatIni();
     var dilakukanPemeriksaanHB =
@@ -149,7 +149,7 @@ class PemantauanController extends GetxController {
     mapController.text = map.toString();
     dataPemeriksaanKehamilanController.text = dataPemeriksaanKehamilan;
     tinggiFundusUteriController.text = tinggiFundusUteri.toString();
-    jumlahJaninController.text = jumlahJanin.toString();
+    jumlahJanin.value = jJanin.toString();
 
     if (komplikasiKehamilanSaatIni.value == 'Lainnya') {
       komplikasiKehamilanSaatIniController.text = kKehamilanSaatIni;
@@ -195,7 +195,7 @@ class PemantauanController extends GetxController {
         mapController.text.isNotEmpty &&
         dataPemeriksaanKehamilanController.text.isNotEmpty &&
         tinggiFundusUteriController.text.isNotEmpty &&
-        jumlahJaninController.text.isNotEmpty &&
+        jumlahJanin.value.isNotEmpty &&
         komplikasiKehamilanSaatIni.isNotEmpty &&
         dilakukanPemeriksaanHBController.text.isNotEmpty &&
         dilakukanPemeriksaanProteinUrinController.text.isNotEmpty &&
@@ -238,7 +238,7 @@ class PemantauanController extends GetxController {
           "map": mapController.text,
           "dataPemeriksaanKehamilan": dataPemeriksaanKehamilanController.text,
           "tinggiFundusUteri": tinggiFundusUteriController.text,
-          "jumlahJanin": jumlahJaninController.text,
+          "jumlahJanin": jumlahJanin.value,
           "komplikasiKehamilanSaatIni":
               komplikasiKehamilanSaatIni.value == 'Lainnya'
                   ? komplikasiKehamilanSaatIniController.text
@@ -313,7 +313,7 @@ class PemantauanController extends GetxController {
         // Menghitung usia kehamilan dalam minggu dan hari
         int minggu = selisih.inDays ~/ 7;
         // int hari = selisih.inDays % 7;
-        usiaKehamilanController.text = minggu.toString();
+        usiaKehamilanController.text = '${minggu.toString()} Minggu';
         // print("Usia kehamilan: $minggu minggu $hari hari");
 
         if (minggu >= 0 && minggu <= 12) {
@@ -383,7 +383,7 @@ class PemantauanController extends GetxController {
     mapController.text = '';
     dataPemeriksaanKehamilanController.text = '';
     tinggiFundusUteriController.text = '';
-    jumlahJaninController.text = '';
+    jumlahJanin.value = '';
     komplikasiKehamilanSaatIni.value = '';
     komplikasiKehamilanSaatIniController.text = '';
     dilakukanPemeriksaanHBController.text = '';

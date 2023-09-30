@@ -288,18 +288,24 @@ class PemantauanView extends GetView<PemantauanController> {
                       controller: controller.bBSekarangController,
                       inputType: TextInputType.number,
                       onChanged: (value) async {
-                        PrefFormulirPemantauan.saveBBSekarang(value);
+                        if (value != "") {
+                          PrefFormulirPemantauan.saveBBSekarang(
+                              int.parse(value));
+                        }
                       },
                     ),
                     const SizedBox(
                       height: 16,
                     ),
                     CustomFormField(
-                      title: 'Status Gizi',
+                      title: 'Status Gizi (cm)',
                       controller: controller.statusGiziController,
                       inputType: TextInputType.number,
                       onChanged: (value) async {
-                        PrefFormulirPemantauan.saveStatusGizi(value);
+                        if (value != "") {
+                          PrefFormulirPemantauan.saveStatusGizi(
+                              double.parse(value));
+                        }
                       },
                     ),
                     const SizedBox(
@@ -375,40 +381,48 @@ class PemantauanView extends GetView<PemantauanController> {
                       height: 16,
                     ),
                     CustomFormField(
-                      title: 'Nadi',
+                      title: 'Nadi (x/menit)',
                       controller: controller.nadiController,
                       inputType: TextInputType.number,
                       onChanged: (value) async {
-                        PrefFormulirPemantauan.saveNadi(value);
+                        if (value != '') {
+                          PrefFormulirPemantauan.saveNadi(int.parse(value));
+                        }
                       },
                     ),
                     const SizedBox(
                       height: 16,
                     ),
                     CustomFormField(
-                      title: 'Respiratory Rate',
+                      title: 'Respiratory Rate (x/menit)',
                       controller: controller.respiratoryRateController,
                       inputType: TextInputType.number,
                       onChanged: (value) async {
-                        PrefFormulirPemantauan.saveRespiratoryRate(value);
+                        if (value != '') {
+                          PrefFormulirPemantauan.saveRespiratoryRate(
+                              int.parse(value));
+                        }
                       },
                     ),
                     const SizedBox(
                       height: 16,
                     ),
                     CustomFormField(
-                      title: 'Suhu Badan',
+                      title: 'Suhu Badan (Celcius)',
                       controller: controller.suhuBadanController,
                       inputType: TextInputType.number,
                       onChanged: (value) async {
-                        PrefFormulirPemantauan.saveSuhuBadan(value);
+                        if (value != '') {
+                          PrefFormulirPemantauan.saveSuhuBadan(
+                              double.parse(value));
+                        }
                       },
                     ),
                     const SizedBox(
                       height: 16,
                     ),
                     CustomFormField(
-                      title: 'Tekanan Darah Sis',
+                      title: 'Tekanan Darah (Sis)',
                       controller: controller.tekananDarahSisController,
                       inputType: TextInputType.number,
                       onChanged: (value) async {
@@ -433,7 +447,7 @@ class PemantauanView extends GetView<PemantauanController> {
                       height: 16,
                     ),
                     CustomFormField(
-                      title: 'Tekanan Darah Dias',
+                      title: 'Tekanan Darah (Dias)',
                       controller: controller.tekananDarahDiasController,
                       inputType: TextInputType.number,
                       onChanged: (value) async {
@@ -462,7 +476,7 @@ class PemantauanView extends GetView<PemantauanController> {
                       inputType: TextInputType.number,
                       readOnly: true,
                       onChanged: (value) async {
-                        PrefFormulirPemantauan.saveMap(value);
+                        PrefFormulirPemantauan.saveMap(double.parse(value));
                       },
                     ),
                     const SizedBox(
@@ -480,23 +494,76 @@ class PemantauanView extends GetView<PemantauanController> {
                       height: 16,
                     ),
                     CustomFormField(
-                      title: 'Tinggi Fundus Uteri',
+                      title: 'Tinggi Fundus Uteri (cm)',
                       controller: controller.tinggiFundusUteriController,
                       inputType: TextInputType.number,
                       onChanged: (value) async {
-                        PrefFormulirPemantauan.saveTinggiFundusUteri(value);
+                        if (value != '') {
+                          PrefFormulirPemantauan.saveTinggiFundusUteri(
+                              int.parse(value));
+                        }
                       },
                     ),
                     const SizedBox(
                       height: 16,
                     ),
-                    CustomFormField(
-                      title: 'Jumlah Janin',
-                      controller: controller.jumlahJaninController,
-                      inputType: TextInputType.number,
-                      onChanged: (value) async {
-                        PrefFormulirPemantauan.saveJumlahJanin(value);
-                      },
+                    Text(
+                      'Jumlah Janin',
+                      style: blackTextStyle.copyWith(
+                        fontWeight: medium,
+                      ),
+                    ),
+                    const SizedBox(
+                      height: 8,
+                    ),
+                    InputDecorator(
+                      decoration: const InputDecoration(
+                        border: OutlineInputBorder(
+                          borderRadius: BorderRadius.all(
+                            Radius.circular(15),
+                          ),
+                        ),
+                      ),
+                      child: DropdownButtonHideUnderline(
+                          child: DropdownButton(
+                        hint: Obx(
+                          () => controller.jumlahJanin.value == ''
+                              ? Text(
+                                  'Pilih..',
+                                  style: blackTextStyle.copyWith(
+                                    fontWeight: medium,
+                                  ),
+                                )
+                              : Text(
+                                  controller.jumlahJanin.value,
+                                  style: blackTextStyle.copyWith(
+                                    fontWeight: medium,
+                                  ),
+                                ),
+                        ),
+                        isDense: true,
+                        isExpanded: true,
+                        items: [
+                          'Tidak Diketahui',
+                          'Tunggal',
+                          'Ganda',
+                          '>2',
+                        ].map((value) {
+                          return DropdownMenuItem(
+                            value: value,
+                            child: Text(
+                              value,
+                              style:
+                                  blackTextStyle.copyWith(fontWeight: medium),
+                            ),
+                          );
+                        }).toList(),
+                        onChanged: (value) async {
+                          controller.jumlahJanin.value = value.toString();
+                          PrefFormulirPemantauan.saveJumlahJanin(
+                              value.toString());
+                        },
+                      )),
                     ),
                     const SizedBox(
                       height: 16,
@@ -586,8 +653,10 @@ class PemantauanView extends GetView<PemantauanController> {
                       controller: controller.dilakukanPemeriksaanHBController,
                       inputType: TextInputType.number,
                       onChanged: (value) async {
-                        PrefFormulirPemantauan.saveDilakukanPemeriksaanHB(
-                            value);
+                        if (value != '') {
+                          PrefFormulirPemantauan.saveDilakukanPemeriksaanHB(
+                              int.parse(value));
+                        }
                       },
                     ),
                     const SizedBox(
@@ -598,21 +667,27 @@ class PemantauanView extends GetView<PemantauanController> {
                       controller:
                           controller.dilakukanPemeriksaanProteinUrinController,
                       onChanged: (value) async {
-                        PrefFormulirPemantauan
-                            .saveDilakukanPemeriksaanProteinUrin(value);
+                        if (value != '') {
+                          PrefFormulirPemantauan
+                              .saveDilakukanPemeriksaanProteinUrin(
+                                  int.parse(value));
+                        }
                       },
                     ),
                     const SizedBox(
                       height: 16,
                     ),
                     CustomFormField(
-                      title: 'Dilakukan Pemeriksaan Reduksi Gula Darah',
+                      title: 'Dilakukan Pemeriksaan Reduksi Gula Darah (mg/dL)',
                       controller: controller
                           .dilakukanPemeriksaanReduksiGulaDarahController,
                       inputType: TextInputType.number,
                       onChanged: (value) async {
-                        PrefFormulirPemantauan
-                            .saveDilakukanPemeriksaanReduksiGulaDarah(value);
+                        if (value != '') {
+                          PrefFormulirPemantauan
+                              .saveDilakukanPemeriksaanReduksiGulaDarah(
+                                  int.parse(value));
+                        }
                       },
                     ),
                     const SizedBox(

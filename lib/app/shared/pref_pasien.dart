@@ -185,6 +185,7 @@ class PrefPasien {
     saveDesa('');
     saveAlamat('');
     saveBPJS('');
+    saveSelectBPJS('');
     saveNamaSuami('');
     saveNoHPWASuami('');
     saveGolonganDarah('');
