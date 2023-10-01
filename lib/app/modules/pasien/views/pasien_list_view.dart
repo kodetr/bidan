@@ -42,9 +42,18 @@ class PasienListView extends GetView<PasienListController> {
           const SizedBox(
             height: 14,
           ),
-          const CustomFormField(
-            title: 'cari nama ...',
+          CustomFormField(
+            controller: controller.searchControl,
+            title: 'Cari Nama / No Ponsel ...',
             isShowTitle: false,
+            onChanged: (value) async {
+              // controller
+              //     .searchItems(controller.searchControl.text)
+              //     .then((results) {
+              //   controller.searchResults.value = results;
+              // });
+              controller.searchItems(controller.searchControl.text);
+            },
           ),
           buildResult(),
           const SizedBox(
@@ -61,7 +70,7 @@ class PasienListView extends GetView<PasienListController> {
         top: 40,
       ),
       child: FutureBuilder(
-          future: controller.getAll(),
+          future: controller.searchItems(''),
           builder: (context, snapshot) {
             if (snapshot.connectionState == ConnectionState.waiting) {
               return const Center(
@@ -82,7 +91,7 @@ class PasienListView extends GetView<PasienListController> {
                   height: 14,
                 ),
                 Obx(
-                  () => (controller.all.isEmpty)
+                  () => (controller.searchResults.isEmpty)
                       ? const Center(
                           child: Text("Tidak ada data"),
                         )
@@ -94,9 +103,11 @@ class PasienListView extends GetView<PasienListController> {
                                   crossAxisCount: 2),
                           scrollDirection: Axis.vertical,
                           shrinkWrap: true,
-                          itemCount: controller.all.length,
+                          // itemCount: controller.all.length,
+                          itemCount: controller.searchResults.length,
                           itemBuilder: (context, index) {
-                            Pasien pasien = controller.all[index];
+                            // Pasien pasien = controller.all[index];
+                            Pasien pasien = controller.searchResults[index];
                             return ResultItemFormPemantauan(
                               imageUrl: 'assets/img_friend1.png',
                               name: '${pasien.namaIbu}',

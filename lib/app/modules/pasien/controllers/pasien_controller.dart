@@ -150,7 +150,7 @@ class PasienController extends GetxController {
 
       clear();
 
-      await pasienListC.getAll();
+      await pasienListC.searchItems('');
       Get.back();
     } else {
       CustomSnackBar.showToast(context, "Inputan belum lengkap");
