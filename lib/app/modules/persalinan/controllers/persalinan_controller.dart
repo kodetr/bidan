@@ -5,7 +5,6 @@ import 'package:flutter/widgets.dart';
 import 'package:get/get.dart';
 import 'package:sqflite/sqflite.dart';
 
-// share pref persalinan harus diubah karenakan sama key sama form pemantauan
 class PersalinanController extends GetxController {
   DatabaseManager database = DatabaseManager.instance;
 
@@ -22,9 +21,11 @@ class PersalinanController extends GetxController {
   final usiaKehamilanMenurutHPHTController = TextEditingController();
   final tinggiFundusUteriController = TextEditingController();
   final detakJantungController = TextEditingController();
+  RxString presentasi = ''.obs;
   final presentasiController = TextEditingController();
   final keadaanBayiController = TextEditingController();
   final keadaanIbuController = TextEditingController();
+  RxString pilihPenolongPersalinan = ''.obs;
   final pilihPenolongPersalinanController = TextEditingController();
   final namaPenolongPersalinanController = TextEditingController();
   final tanggalPersalinanController = TextEditingController();
@@ -60,10 +61,10 @@ class PersalinanController extends GetxController {
         await PrefPersalinan.readUsiaKehamilanMenurutHPHT();
     var tinggiFundusUteri = await PrefPersalinan.readTinggiFundusUteri();
     var detakJantung = await PrefPersalinan.readDetakJantung();
-    var presentasi = await PrefPersalinan.readPresentasi();
+    var pres = await PrefPersalinan.readPresentasi();
     var keadaanBayi = await PrefPersalinan.readKeadaanBayi();
     var keadaanIbu = await PrefPersalinan.readKeadaanIbu();
-    var pilihPenolongPersalinan =
+    var pPenolongPersalinan =
         await PrefPersalinan.readPilihPenolongPersalinan();
     var namaPenolongPersalinan =
         await PrefPersalinan.readNamaPenolongPersalinan();
@@ -94,10 +95,18 @@ class PersalinanController extends GetxController {
         usiaKehamilanMenurutHPHT.toString();
     tinggiFundusUteriController.text = tinggiFundusUteri.toString();
     detakJantungController.text = detakJantung.toString();
-    presentasiController.text = presentasi;
+    if (presentasi.value == 'Lainnya') {
+      presentasiController.text = pres;
+    } else {
+      presentasi.value = pres;
+    }
     keadaanBayiController.text = keadaanBayi;
     keadaanIbuController.text = keadaanIbu;
-    pilihPenolongPersalinanController.text = pilihPenolongPersalinan;
+    if (pilihPenolongPersalinan.value == 'Lainnya') {
+      pilihPenolongPersalinanController.text = pPenolongPersalinan;
+    } else {
+      pilihPenolongPersalinan.value = pPenolongPersalinan;
+    }
     namaPenolongPersalinanController.text = namaPenolongPersalinan;
     tanggalPersalinanController.text = tanggalPersalinan;
     jamPersalinanController.text = jamPersalinan;
@@ -123,11 +132,12 @@ class PersalinanController extends GetxController {
         usiaKehamilanMenurutHPHTController.text.isNotEmpty &&
         tinggiFundusUteriController.text.isNotEmpty &&
         detakJantungController.text.isNotEmpty &&
-        presentasiController.text.isNotEmpty &&
+        presentasi.value.isNotEmpty &&
         keadaanBayiController.text.isNotEmpty &&
         keadaanIbuController.text.isNotEmpty &&
-        pilihPenolongPersalinanController.text.isNotEmpty &&
-        namaPenolongPersalinanController.text.isNotEmpty &&
+        pilihPenolongPersalinan.value.isNotEmpty &&
+        (pilihPenolongPersalinan.value == 'Tidak Ada' ||
+            namaPenolongPersalinanController.text.isNotEmpty) &&
         tanggalPersalinanController.text.isNotEmpty &&
         jamPersalinanController.text.isNotEmpty &&
         pemeriksaanPersalinanIbuController.text.isNotEmpty &&
@@ -156,10 +166,14 @@ class PersalinanController extends GetxController {
           "usiaKehamilanMenurutHPHT": usiaKehamilanMenurutHPHTController.text,
           "tinggiFundusUteri": tinggiFundusUteriController.text,
           "detakJantung": detakJantungController.text,
-          "presentasi": presentasiController.text,
+          "presentasi": presentasi.value == 'Lainnya'
+              ? presentasiController.text
+              : presentasi.value,
           "keadaanBayi": keadaanBayiController.text,
           "keadaanIbu": keadaanIbuController.text,
-          "pilihPenolongPersalinan": pilihPenolongPersalinanController.text,
+          "pilihPenolongPersalinan": pilihPenolongPersalinan.value == 'Lainnya'
+              ? pilihPenolongPersalinanController.text
+              : pilihPenolongPersalinan.value,
           "namaPenolongPersalinan": namaPenolongPersalinanController.text,
           "tanggalPersalinan": tanggalPersalinanController.text,
           "jamPersalinan": jamPersalinanController.text,
@@ -204,8 +218,10 @@ class PersalinanController extends GetxController {
     tinggiFundusUteriController.text = '';
     detakJantungController.text = '';
     presentasiController.text = '';
+    presentasi.value = '';
     keadaanBayiController.text = '';
     keadaanIbuController.text = '';
+    pilihPenolongPersalinan.value = '';
     pilihPenolongPersalinanController.text = '';
     namaPenolongPersalinanController.text = '';
     tanggalPersalinanController.text = '';

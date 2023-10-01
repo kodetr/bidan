@@ -186,8 +186,9 @@ class PasienListView extends GetView<PasienListController> {
                 PasienServiceItem(
                   iconUrl: 'assets/ic_reward.png',
                   title: 'Persalinan',
-                  onTap: () {
+                  onTap: () async {
                     Get.toNamed(Routes.PERSALINAN);
+                    await PrefPasien.saveIDPasien(pasien.nomorRekamMedis!);
                   },
                 ),
               ],

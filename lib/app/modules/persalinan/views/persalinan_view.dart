@@ -6,6 +6,7 @@ import 'package:bidan/app/widgets/buttons.dart';
 import 'package:bidan/app/widgets/forms.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:intl/intl.dart';
 
 class PersalinanView extends GetView<PersalinanController> {
   @override
@@ -65,55 +66,65 @@ class PersalinanView extends GetView<PersalinanController> {
                       height: 16,
                     ),
                     CustomFormField(
-                      title: 'Tekanan DarahSis',
+                      title: 'Tekanan Darah (Sis)',
                       controller: controller.tekananDarahSisController,
                       inputType: TextInputType.number,
                       onChanged: (value) async {
-                        PrefPersalinan.saveTekananDarahSis(value);
+                        if (value != '') {
+                          PrefPersalinan.saveTekananDarahSis(int.parse(value));
+                        }
                       },
                     ),
                     const SizedBox(
                       height: 16,
                     ),
                     CustomFormField(
-                      title: 'Tekanan Darah Dias',
+                      title: 'Tekanan Darah (Dias)',
                       controller: controller.tekananDarahDiasController,
                       inputType: TextInputType.number,
                       onChanged: (value) async {
-                        PrefPersalinan.saveTekananDarahDias(value);
+                        if (value != '') {
+                          PrefPersalinan.saveTekananDarahDias(int.parse(value));
+                        }
                       },
                     ),
                     const SizedBox(
                       height: 16,
                     ),
                     CustomFormField(
-                      title: 'Suhu',
+                      title: 'Suhu (Celcius)',
                       controller: controller.suhuController,
                       inputType: TextInputType.number,
                       onChanged: (value) async {
-                        PrefPersalinan.saveSuhu(value);
+                        if (value != '') {
+                          PrefPersalinan.saveSuhu(double.parse(value));
+                        }
                       },
                     ),
                     const SizedBox(
                       height: 16,
                     ),
                     CustomFormField(
-                      title: 'Nadi',
+                      title: 'Nadi (x/menit)',
                       controller: controller.nadiController,
                       inputType: TextInputType.number,
                       onChanged: (value) async {
-                        PrefPersalinan.saveNadi(value);
+                        if (value != '') {
+                          PrefPersalinan.saveNadi(int.parse(value));
+                        }
                       },
                     ),
                     const SizedBox(
                       height: 16,
                     ),
                     CustomFormField(
-                      title: 'Respiratory Rate',
+                      title: 'Respiratory Rate (x/menit)',
                       controller: controller.respiratoryRateController,
                       inputType: TextInputType.number,
                       onChanged: (value) async {
-                        PrefPersalinan.saveRespiratoryRate(value);
+                        if (value != '') {
+                          PrefPersalinan.saveRespiratoryRate(int.parse(value));
+                        }
                       },
                     ),
                     const SizedBox(
@@ -142,34 +153,95 @@ class PersalinanView extends GetView<PersalinanController> {
                       height: 16,
                     ),
                     CustomFormField(
-                      title: 'Tinggi Fundus Uteri',
+                      title: 'Tinggi Fundus Uteri (cm)',
                       controller: controller.tinggiFundusUteriController,
                       inputType: TextInputType.number,
                       onChanged: (value) async {
-                        PrefPersalinan.saveTinggiFundusUteri(value);
+                        if (value != '') {
+                          PrefPersalinan.saveTinggiFundusUteri(
+                              int.parse(value));
+                        }
                       },
                     ),
                     const SizedBox(
                       height: 16,
                     ),
                     CustomFormField(
-                      title: 'Detak Jantung',
+                      title: 'Detak Jantung (x/menit)',
                       controller: controller.detakJantungController,
                       inputType: TextInputType.number,
                       onChanged: (value) async {
-                        PrefPersalinan.saveDetakJantung(value);
+                        if (value != '') {
+                          PrefPersalinan.saveDetakJantung(int.parse(value));
+                        }
                       },
                     ),
                     const SizedBox(
                       height: 16,
                     ),
-                    // TODO menggunakan dropdown
-                    CustomFormField(
-                      title: 'Presentasi',
-                      controller: controller.presentasiController,
-                      onChanged: (value) async {
-                        PrefPersalinan.savePresentasi(value);
-                      },
+                    Text(
+                      'Presentasi',
+                      style: blackTextStyle.copyWith(
+                        fontWeight: medium,
+                      ),
+                    ),
+                    const SizedBox(
+                      height: 8,
+                    ),
+                    InputDecorator(
+                      decoration: const InputDecoration(
+                        border: OutlineInputBorder(
+                          borderRadius: BorderRadius.all(
+                            Radius.circular(15),
+                          ),
+                        ),
+                      ),
+                      child: DropdownButtonHideUnderline(
+                          child: DropdownButton(
+                        hint: Obx(
+                          () => controller.presentasi.value == ''
+                              ? Text(
+                                  'Pilih..',
+                                  style: blackTextStyle.copyWith(
+                                    fontWeight: medium,
+                                  ),
+                                )
+                              : Text(
+                                  controller.presentasi.value,
+                                  style: blackTextStyle.copyWith(
+                                    fontWeight: medium,
+                                  ),
+                                ),
+                        ),
+                        isDense: true,
+                        isExpanded: true,
+                        items: [
+                          'Kepala',
+                          'Bokong',
+                          'Lainnya',
+                        ].map((value) {
+                          return DropdownMenuItem(
+                            value: value,
+                            child: Text(
+                              value,
+                              style:
+                                  blackTextStyle.copyWith(fontWeight: medium),
+                            ),
+                          );
+                        }).toList(),
+                        onChanged: (value) async {
+                          controller.presentasi.value = value.toString();
+                          PrefPersalinan.savePresentasi(value.toString());
+                        },
+                      )),
+                    ),
+                    Obx(
+                      () => controller.presentasi.value == 'Lainnya'
+                          ? CustomFormField(
+                              title: '',
+                              controller: controller.presentasiController,
+                            )
+                          : Container(),
                     ),
                     const SizedBox(
                       height: 16,
@@ -194,22 +266,99 @@ class PersalinanView extends GetView<PersalinanController> {
                     const SizedBox(
                       height: 16,
                     ),
-                    CustomFormField(
-                      title: 'Pilih Penolong Persalinan',
-                      controller: controller.pilihPenolongPersalinanController,
-                      onChanged: (value) async {
-                        PrefPersalinan.savePilihPenolongPersalinan(value);
-                      },
+                    Text(
+                      'Pilih Penolong Persalinan',
+                      style: blackTextStyle.copyWith(
+                        fontWeight: medium,
+                      ),
                     ),
                     const SizedBox(
-                      height: 16,
+                      height: 8,
                     ),
-                    CustomFormField(
-                      title: 'Nama Penolong Persalinan',
-                      controller: controller.namaPenolongPersalinanController,
-                      onChanged: (value) async {
-                        PrefPersalinan.saveNamaPenolongPersalinan(value);
-                      },
+                    InputDecorator(
+                      decoration: const InputDecoration(
+                        border: OutlineInputBorder(
+                          borderRadius: BorderRadius.all(
+                            Radius.circular(15),
+                          ),
+                        ),
+                      ),
+                      child: DropdownButtonHideUnderline(
+                          child: DropdownButton(
+                        hint: Obx(
+                          () => controller.pilihPenolongPersalinan.value == ''
+                              ? Text(
+                                  'Pilih..',
+                                  style: blackTextStyle.copyWith(
+                                    fontWeight: medium,
+                                  ),
+                                )
+                              : Text(
+                                  controller.pilihPenolongPersalinan.value,
+                                  style: blackTextStyle.copyWith(
+                                    fontWeight: medium,
+                                  ),
+                                ),
+                        ),
+                        isDense: true,
+                        isExpanded: true,
+                        items: [
+                          'Keluarga',
+                          'Dukun',
+                          'Bidan',
+                          'Dokter Umum',
+                          'Spog',
+                          'Lainnya',
+                          'Tidak Ada',
+                        ].map((value) {
+                          return DropdownMenuItem(
+                            value: value,
+                            child: Text(
+                              value,
+                              style:
+                                  blackTextStyle.copyWith(fontWeight: medium),
+                            ),
+                          );
+                        }).toList(),
+                        onChanged: (value) async {
+                          controller.pilihPenolongPersalinan.value =
+                              value.toString();
+                          PrefPersalinan.savePilihPenolongPersalinan(
+                              value.toString());
+                        },
+                      )),
+                    ),
+                    Obx(
+                      () =>
+                          controller.pilihPenolongPersalinan.value == 'Lainnya'
+                              ? CustomFormField(
+                                  title: '',
+                                  controller: controller
+                                      .pilihPenolongPersalinanController,
+                                )
+                              : Container(),
+                    ),
+                    Obx(
+                      () => controller.pilihPenolongPersalinan.value !=
+                              'Tidak Ada'
+                          ? const SizedBox(
+                              height: 16,
+                            )
+                          : Container(),
+                    ),
+                    Obx(
+                      () => controller.pilihPenolongPersalinan.value !=
+                              'Tidak Ada'
+                          ? CustomFormField(
+                              title: 'Nama Penolong Persalinan',
+                              controller:
+                                  controller.namaPenolongPersalinanController,
+                              onChanged: (value) async {
+                                PrefPersalinan.saveNamaPenolongPersalinan(
+                                    value);
+                              },
+                            )
+                          : Container(),
                     ),
                     const SizedBox(
                       height: 16,
@@ -217,8 +366,22 @@ class PersalinanView extends GetView<PersalinanController> {
                     CustomFormField(
                       title: 'Tanggal Persalinan',
                       controller: controller.tanggalPersalinanController,
-                      onChanged: (value) async {
-                        PrefPersalinan.saveTanggalPersalinan(value);
+                      readOnly: true,
+                      onTap: () async {
+                        DateTime? pickerDate = await showDatePicker(
+                          context: context,
+                          initialDate: DateTime.now(),
+                          firstDate: DateTime(2000),
+                          lastDate: DateTime(2101),
+                        );
+
+                        if (pickerDate != null) {
+                          String formatDate1 =
+                              DateFormat('dd MMMM yyyy').format(pickerDate);
+                          controller.tanggalPersalinanController.text =
+                              formatDate1;
+                          PrefPersalinan.saveTanggalPersalinan(formatDate1);
+                        }
                       },
                     ),
                     const SizedBox(
@@ -226,9 +389,21 @@ class PersalinanView extends GetView<PersalinanController> {
                     ),
                     CustomFormField(
                       title: 'Jam Persalinan',
+                      readOnly: true,
                       controller: controller.jamPersalinanController,
-                      onChanged: (value) async {
-                        PrefPersalinan.saveJamPersalinan(value);
+                      onTap: () async {
+                        TimeOfDay selectedTime = TimeOfDay.now();
+                        TimeOfDay? picked = await showTimePicker(
+                          context: context,
+                          initialTime: selectedTime,
+                        );
+                        if (picked != null && picked != selectedTime) {
+                          selectedTime = picked;
+                          controller.jamPersalinanController.text =
+                              selectedTime.format(context).toString();
+                          PrefPersalinan.saveJamPersalinan(
+                              selectedTime.format(context).toString());
+                        }
                       },
                     ),
                     const SizedBox(
@@ -245,7 +420,7 @@ class PersalinanView extends GetView<PersalinanController> {
                       height: 16,
                     ),
                     CustomFormField(
-                      title: 'Manajemen Aktif Kala3',
+                      title: 'Manajemen Aktif Kala 3',
                       controller: controller.manajemenAktifKala3Controller,
                       onChanged: (value) async {
                         PrefPersalinan.saveManajemenAktifKala3(value);
@@ -295,11 +470,13 @@ class PersalinanView extends GetView<PersalinanController> {
                       height: 16,
                     ),
                     CustomFormField(
-                      title: 'BB Saat Lahir',
+                      title: 'BB Saat Lahir (Gram)',
                       controller: controller.bBSaatLahirController,
                       inputType: TextInputType.number,
                       onChanged: (value) async {
-                        PrefPersalinan.saveBBSaatLahir(value);
+                        if (value != '') {
+                          PrefPersalinan.saveBBSaatLahir(int.parse(value));
+                        }
                       },
                     ),
                     const SizedBox(
@@ -310,7 +487,9 @@ class PersalinanView extends GetView<PersalinanController> {
                       controller: controller.pBSaatLahirController,
                       inputType: TextInputType.number,
                       onChanged: (value) async {
-                        PrefPersalinan.savePBSaatLahir(value);
+                        if (value != '') {
+                          PrefPersalinan.savePBSaatLahir(int.parse(value));
+                        }
                       },
                     ),
                     const SizedBox(

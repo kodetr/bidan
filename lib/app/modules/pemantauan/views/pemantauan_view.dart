@@ -261,9 +261,6 @@ class PemantauanView extends GetView<PemantauanController> {
                         },
                       )),
                     ),
-                    const SizedBox(
-                      height: 10,
-                    ),
                     Obx(() => controller.diperiksaOleh.value == 'Lainnya'
                         ? CustomFormField(
                             title: 'Keterangan',
