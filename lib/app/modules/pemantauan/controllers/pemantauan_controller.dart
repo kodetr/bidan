@@ -1,4 +1,5 @@
 import 'package:bidan/app/data/db/db_manager.dart';
+import 'package:bidan/app/modules/pemantauan/controllers/pemantauan_list_controller.dart';
 import 'package:bidan/app/shared/pref_formulir_pemantauan.dart';
 import 'package:bidan/app/shared/pref_pasien.dart';
 import 'package:bidan/app/shared/snackbar.dart';
@@ -9,6 +10,7 @@ import 'package:intl/intl.dart';
 
 class PemantauanController extends GetxController {
   DatabaseManager database = DatabaseManager.instance;
+  final PemantauanListController pemantauanListC = Get.find();
 
   RxBool isLoading = false.obs;
 
@@ -262,7 +264,7 @@ class PemantauanController extends GetxController {
       CustomSnackBar.showToast(context, "Berhasil disimpan");
 
       clear();
-      // await pasienListC.getAll();
+      await pemantauanListC.getAll();
       Get.back();
     } else {
       CustomSnackBar.showToast(context, "Inputan belum lengkap");

@@ -141,7 +141,115 @@ class ResultItemFormPemantauan extends StatelessWidget {
   }
 }
 
-class ResultKehamilan extends StatelessWidget {
+class ResultListKehamilan extends StatelessWidget {
+  final int? no;
+  final String? hariPertamaHaidTerakhir;
+  final String? hariPerkiraanLahir;
+  final VoidCallback? onTap;
+
+  const ResultListKehamilan({
+    super.key,
+    this.no,
+    this.hariPertamaHaidTerakhir,
+    this.hariPerkiraanLahir,
+    this.onTap,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return GestureDetector(
+      onTap: onTap,
+      child: Container(
+        width: 155,
+        margin: const EdgeInsets.only(
+          bottom: 20,
+          top: 10,
+        ),
+        padding: const EdgeInsets.symmetric(
+          horizontal: 14,
+          vertical: 14,
+        ),
+        decoration: BoxDecoration(
+          color: whiteColor,
+          borderRadius: BorderRadius.circular(20),
+          border: Border.all(
+            width: 2,
+            color: whiteColor,
+          ),
+        ),
+        child: SingleChildScrollView(
+          scrollDirection: Axis.vertical,
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.start,
+            children: [
+              Container(
+                width: 80,
+                height: 110,
+                decoration: BoxDecoration(
+                  shape: BoxShape.rectangle,
+                  borderRadius: BorderRadius.circular(15),
+                  color: getRandomColor(),
+                ),
+                child: Center(
+                    child: Text(
+                  '$no',
+                  style: whiteTextStyle.copyWith(
+                    fontSize: 35,
+                    fontWeight: black,
+                  ),
+                )),
+              ),
+              const SizedBox(
+                width: 20,
+              ),
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    'HPHT',
+                    style: blackTextStyle.copyWith(
+                      fontSize: 16,
+                      fontWeight: medium,
+                    ),
+                  ),
+                  const SizedBox(
+                    height: 5,
+                  ),
+                  Text(
+                    '$hariPertamaHaidTerakhir',
+                    style: greyTextStyle.copyWith(fontSize: 15),
+                  ),
+                  const SizedBox(
+                    height: 10,
+                  ),
+                  Text(
+                    'HPL',
+                    style: blackTextStyle.copyWith(
+                      fontSize: 16,
+                      fontWeight: medium,
+                    ),
+                  ),
+                  const SizedBox(
+                    height: 5,
+                  ),
+                  Text(
+                    '$hariPerkiraanLahir',
+                    style: greyTextStyle.copyWith(fontSize: 15),
+                  ),
+                  const SizedBox(
+                    height: 10,
+                  ),
+                ],
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class ResultKehamilanDetail extends StatelessWidget {
   final String? hariPertamaHaidTerakhir;
   final String? hariPerkiraanLahir;
   final String? riwayatKomplikasiKehamilandanPersalinanSebelumnya;
@@ -157,7 +265,7 @@ class ResultKehamilan extends StatelessWidget {
   final int? anakHidup;
   final VoidCallback? onTap;
 
-  const ResultKehamilan({
+  const ResultKehamilanDetail({
     super.key,
     this.hariPertamaHaidTerakhir,
     this.hariPerkiraanLahir,
@@ -467,5 +575,43 @@ class ResultKehamilan extends StatelessWidget {
         ),
       ),
     );
+  }
+}
+
+class ResultListPemantauan extends StatelessWidget {
+  final String? kunjungan;
+  final VoidCallback? onTap;
+
+  const ResultListPemantauan({
+    super.key,
+    this.kunjungan,
+    this.onTap,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return GestureDetector(
+        onTap: onTap,
+        child: Column(
+          children: [
+            const SizedBox(height: 20),
+            Container(
+              width: 100,
+              height: 100,
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                color: getRandomColor(),
+              ),
+              child: Center(
+                  child: Text(
+                '$kunjungan',
+                style: whiteTextStyle.copyWith(
+                  fontSize: 35,
+                  fontWeight: black,
+                ),
+              )),
+            ),
+          ],
+        ));
   }
 }

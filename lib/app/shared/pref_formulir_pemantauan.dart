@@ -3,382 +3,382 @@ import 'package:shared_preferences/shared_preferences.dart';
 class PrefFormulirPemantauan {
   static saveIDPemantauan(int input) async {
     final SharedPreferences pref = await SharedPreferences.getInstance();
-    pref.setInt('idPemantauan', input);
+    pref.setInt('pidPemantauan', input);
   }
 
   static readIDPemantauan() async {
     final SharedPreferences pref = await SharedPreferences.getInstance();
-    return pref.getInt('idPemantauan') ?? 0;
+    return pref.getInt('pidPemantauan') ?? 0;
   }
 
   static saveIDPasien(int input) async {
     final SharedPreferences pref = await SharedPreferences.getInstance();
-    pref.setInt('idPasien', input);
+    pref.setInt('pidPasien', input);
   }
 
   static readIDPasien() async {
     final SharedPreferences pref = await SharedPreferences.getInstance();
-    return pref.getInt('idPasien') ?? 0;
+    return pref.getInt('pidPasien') ?? 0;
   }
 
   static saveNamaIbu(String input) async {
     final SharedPreferences pref = await SharedPreferences.getInstance();
-    pref.setString('namaIbu', input);
+    pref.setString('pnamaIbu', input);
   }
 
   static readNamaIbu() async {
     final SharedPreferences pref = await SharedPreferences.getInstance();
-    return pref.getString('namaIbu') ?? '';
+    return pref.getString('pnamaIbu') ?? '';
   }
 
   static saveHPHT(String input) async {
     final SharedPreferences pref = await SharedPreferences.getInstance();
-    pref.setString('hPHT', input);
+    pref.setString('phPHT', input);
   }
 
   static readHPHT() async {
     final SharedPreferences pref = await SharedPreferences.getInstance();
-    return pref.getString('hPHT') ?? '';
+    return pref.getString('phPHT') ?? '';
   }
 
   static saveHPL(String input) async {
     final SharedPreferences pref = await SharedPreferences.getInstance();
-    pref.setString('hPL', input);
+    pref.setString('phPL', input);
   }
 
   static readHPL() async {
     final SharedPreferences pref = await SharedPreferences.getInstance();
-    return pref.getString('hPL') ?? '';
+    return pref.getString('phPL') ?? '';
   }
 
   static saveUsiaKehamilan(String input) async {
     final SharedPreferences pref = await SharedPreferences.getInstance();
-    pref.setString('usiaKehamilan', input);
+    pref.setString('pusiaKehamilan', input);
   }
 
   static readUsiaKehamilan() async {
     final SharedPreferences pref = await SharedPreferences.getInstance();
-    return pref.getString('usiaKehamilan') ?? '';
+    return pref.getString('pusiaKehamilan') ?? '';
   }
 
   static saveTrimester(String input) async {
     final SharedPreferences pref = await SharedPreferences.getInstance();
-    pref.setString('trimester', input);
+    pref.setString('ptrimester', input);
   }
 
   static readTrimester() async {
     final SharedPreferences pref = await SharedPreferences.getInstance();
-    return pref.getString('trimester') ?? '';
+    return pref.getString('ptrimester') ?? '';
   }
 
   static saveKunjungan(String input) async {
     final SharedPreferences pref = await SharedPreferences.getInstance();
-    pref.setString('kunjungan', input);
+    pref.setString('pkunjungan', input);
   }
 
   static readKunjungan() async {
     final SharedPreferences pref = await SharedPreferences.getInstance();
-    return pref.getString('kunjungan') ?? '';
+    return pref.getString('pkunjungan') ?? '';
   }
 
   static saveTanggalANC(String input) async {
     final SharedPreferences pref = await SharedPreferences.getInstance();
-    pref.setString('tanggalANC', input);
+    pref.setString('ptanggalANC', input);
   }
 
   static readTanggalANC() async {
     final SharedPreferences pref = await SharedPreferences.getInstance();
-    return pref.getString('tanggalANC') ?? '';
+    return pref.getString('ptanggalANC') ?? '';
   }
 
   static saveDiperiksaOleh(String input) async {
     final SharedPreferences pref = await SharedPreferences.getInstance();
-    pref.setString('diperiksaOleh', input);
+    pref.setString('pdiperiksaOleh', input);
   }
 
   static readDiperiksaOleh() async {
     final SharedPreferences pref = await SharedPreferences.getInstance();
-    return pref.getString('diperiksaOleh') ?? '';
+    return pref.getString('pdiperiksaOleh') ?? '';
   }
 
   static saveNamaPemeriksa(String input) async {
     final SharedPreferences pref = await SharedPreferences.getInstance();
-    pref.setString('namaPemeriksa', input);
+    pref.setString('pnamaPemeriksa', input);
   }
 
   static readNamaPemeriksa() async {
     final SharedPreferences pref = await SharedPreferences.getInstance();
-    return pref.getString('namaPemeriksa') ?? '';
+    return pref.getString('pnamaPemeriksa') ?? '';
   }
 
   static saveBBSekarang(int input) async {
     final SharedPreferences pref = await SharedPreferences.getInstance();
-    pref.setInt('bBSekarang', input);
+    pref.setInt('pbBSekarang', input);
   }
 
   static readBBSekarang() async {
     final SharedPreferences pref = await SharedPreferences.getInstance();
-    return pref.getInt('bBSekarang') ?? 0;
+    return pref.getInt('pbBSekarang') ?? 0;
   }
 
   static saveStatusGizi(double input) async {
     final SharedPreferences pref = await SharedPreferences.getInstance();
-    pref.setDouble('statusGizi', input);
+    pref.setDouble('pstatusGizi', input);
   }
 
   static readStatusGizi() async {
     final SharedPreferences pref = await SharedPreferences.getInstance();
-    return pref.getDouble('statusGizi') ?? 0;
+    return pref.getDouble('pstatusGizi') ?? 0;
   }
 
   static saveDataPemeriksaanFisik(String input) async {
     final SharedPreferences pref = await SharedPreferences.getInstance();
-    pref.setString('dataPemeriksaanFisik', input);
+    pref.setString('pdataPemeriksaanFisik', input);
   }
 
   static readDataPemeriksaanFisik() async {
     final SharedPreferences pref = await SharedPreferences.getInstance();
-    return pref.getString('dataPemeriksaanFisik') ?? '';
+    return pref.getString('pdataPemeriksaanFisik') ?? '';
   }
 
   static saveNadi(int input) async {
     final SharedPreferences pref = await SharedPreferences.getInstance();
-    pref.setInt('nadi', input);
+    pref.setInt('pnadi', input);
   }
 
   static readNadi() async {
     final SharedPreferences pref = await SharedPreferences.getInstance();
-    return pref.getInt('nadi') ?? 0;
+    return pref.getInt('pnadi') ?? 0;
   }
 
   static saveRespiratoryRate(int input) async {
     final SharedPreferences pref = await SharedPreferences.getInstance();
-    pref.setInt('respiratoryRate', input);
+    pref.setInt('prespiratoryRate', input);
   }
 
   static readRespiratoryRate() async {
     final SharedPreferences pref = await SharedPreferences.getInstance();
-    return pref.getInt('respiratoryRate') ?? 0;
+    return pref.getInt('prespiratoryRate') ?? 0;
   }
 
   static saveSuhuBadan(double input) async {
     final SharedPreferences pref = await SharedPreferences.getInstance();
-    pref.setDouble('suhuBadan', input);
+    pref.setDouble('psuhuBadan', input);
   }
 
   static readSuhuBadan() async {
     final SharedPreferences pref = await SharedPreferences.getInstance();
-    return pref.getDouble('suhuBadan') ?? 0;
+    return pref.getDouble('psuhuBadan') ?? 0;
   }
 
   static saveTekananDarahSis(int input) async {
     final SharedPreferences pref = await SharedPreferences.getInstance();
-    pref.setInt('tekananDarahSis', input);
+    pref.setInt('ptekananDarahSis', input);
   }
 
   static readTekananDarahSis() async {
     final SharedPreferences pref = await SharedPreferences.getInstance();
-    return pref.getInt('tekananDarahSis') ?? 0;
+    return pref.getInt('ptekananDarahSis') ?? 0;
   }
 
   static saveTekananDarahDias(int input) async {
     final SharedPreferences pref = await SharedPreferences.getInstance();
-    pref.setInt('tekananDarahDias', input);
+    pref.setInt('ptekananDarahDias', input);
   }
 
   static readTekananDarahDias() async {
     final SharedPreferences pref = await SharedPreferences.getInstance();
-    return pref.getInt('tekananDarahDias') ?? 0;
+    return pref.getInt('ptekananDarahDias') ?? 0;
   }
 
   static saveMap(double input) async {
     final SharedPreferences pref = await SharedPreferences.getInstance();
-    pref.setDouble('map', input);
+    pref.setDouble('pmap', input);
   }
 
   static readMap() async {
     final SharedPreferences pref = await SharedPreferences.getInstance();
-    return pref.getDouble('map') ?? 0;
+    return pref.getDouble('pmap') ?? 0;
   }
 
   static saveDataPemeriksaanKehamilan(String input) async {
     final SharedPreferences pref = await SharedPreferences.getInstance();
-    pref.setString('dataPemeriksaanKehamilan', input);
+    pref.setString('pdataPemeriksaanKehamilan', input);
   }
 
   static readDataPemeriksaanKehamilan() async {
     final SharedPreferences pref = await SharedPreferences.getInstance();
-    return pref.getString('dataPemeriksaanKehamilan') ?? '';
+    return pref.getString('pdataPemeriksaanKehamilan') ?? '';
   }
 
   static saveTinggiFundusUteri(int input) async {
     final SharedPreferences pref = await SharedPreferences.getInstance();
-    pref.setInt('tinggiFundusUteri', input);
+    pref.setInt('ptinggiFundusUteri', input);
   }
 
   static readTinggiFundusUteri() async {
     final SharedPreferences pref = await SharedPreferences.getInstance();
-    return pref.getInt('tinggiFundusUteri') ?? 0;
+    return pref.getInt('ptinggiFundusUteri') ?? 0;
   }
 
   static saveJumlahJanin(String input) async {
     final SharedPreferences pref = await SharedPreferences.getInstance();
-    pref.setString('jumlahJanin', input);
+    pref.setString('pjumlahJanin', input);
   }
 
   static readJumlahJanin() async {
     final SharedPreferences pref = await SharedPreferences.getInstance();
-    return pref.getString('jumlahJanin') ?? '';
+    return pref.getString('pjumlahJanin') ?? '';
   }
 
   static saveKomplikasiKehamilanSaatIni(String input) async {
     final SharedPreferences pref = await SharedPreferences.getInstance();
-    pref.setString('komplikasiKehamilanSaatIni', input);
+    pref.setString('pkomplikasiKehamilanSaatIni', input);
   }
 
   static readKomplikasiKehamilanSaatIni() async {
     final SharedPreferences pref = await SharedPreferences.getInstance();
-    return pref.getString('komplikasiKehamilanSaatIni') ?? '';
+    return pref.getString('pkomplikasiKehamilanSaatIni') ?? '';
   }
 
   static saveDilakukanPemeriksaanHB(int input) async {
     final SharedPreferences pref = await SharedPreferences.getInstance();
-    pref.setInt('dilakukanPemeriksaanHB', input);
+    pref.setInt('pdilakukanPemeriksaanHB', input);
   }
 
   static readDilakukanPemeriksaanHB() async {
     final SharedPreferences pref = await SharedPreferences.getInstance();
-    return pref.getInt('dilakukanPemeriksaanHB') ?? 0;
+    return pref.getInt('pdilakukanPemeriksaanHB') ?? 0;
   }
 
   static saveDilakukanPemeriksaanProteinUrin(String input) async {
     final SharedPreferences pref = await SharedPreferences.getInstance();
-    pref.setString('dilakukanPemeriksaanProteinUrin', input);
+    pref.setString('pdilakukanPemeriksaanProteinUrin', input);
   }
 
   static readDilakukanPemeriksaanProteinUrin() async {
     final SharedPreferences pref = await SharedPreferences.getInstance();
-    return pref.getString('dilakukanPemeriksaanProteinUrin') ?? '';
+    return pref.getString('pdilakukanPemeriksaanProteinUrin') ?? '';
   }
 
   static saveDilakukanPemeriksaanReduksiGulaDarah(int input) async {
     final SharedPreferences pref = await SharedPreferences.getInstance();
-    pref.setInt('dilakukanPemeriksaanReduksiGulaDarah', input);
+    pref.setInt('pdilakukanPemeriksaanReduksiGulaDarah', input);
   }
 
   static readDilakukanPemeriksaanReduksiGulaDarah() async {
     final SharedPreferences pref = await SharedPreferences.getInstance();
-    return pref.getInt('dilakukanPemeriksaanReduksiGulaDarah') ?? 0;
+    return pref.getInt('pdilakukanPemeriksaanReduksiGulaDarah') ?? 0;
   }
 
   static saveDilakukanPemeriksaanHIV(String input) async {
     final SharedPreferences pref = await SharedPreferences.getInstance();
-    pref.setString('dilakukanPemeriksaanHIV', input);
+    pref.setString('pdilakukanPemeriksaanHIV', input);
   }
 
   static readDilakukanPemeriksaanHIV() async {
     final SharedPreferences pref = await SharedPreferences.getInstance();
-    return pref.getString('dilakukanPemeriksaanHIV') ?? '';
+    return pref.getString('pdilakukanPemeriksaanHIV') ?? '';
   }
 
   static saveDilakukanPemeriksaanSifilis(String input) async {
     final SharedPreferences pref = await SharedPreferences.getInstance();
-    pref.setString('dilakukanPemeriksaanSifilis', input);
+    pref.setString('pdilakukanPemeriksaanSifilis', input);
   }
 
   static readDilakukanPemeriksaanSifilis() async {
     final SharedPreferences pref = await SharedPreferences.getInstance();
-    return pref.getString('dilakukanPemeriksaanSifilis') ?? '';
+    return pref.getString('pdilakukanPemeriksaanSifilis') ?? '';
   }
 
   static saveDilakukanPeeriksaanHBsAg(String input) async {
     final SharedPreferences pref = await SharedPreferences.getInstance();
-    pref.setString('dilakukanPeeriksaanHBsAg', input);
+    pref.setString('pdilakukanPeeriksaanHBsAg', input);
   }
 
   static readDilakukanPeeriksaanHBsAg() async {
     final SharedPreferences pref = await SharedPreferences.getInstance();
-    return pref.getString('dilakukanPeeriksaanHBsAg') ?? '';
+    return pref.getString('pdilakukanPeeriksaanHBsAg') ?? '';
   }
 
   static saveDilakukanPemeriksaanMalaria(String input) async {
     final SharedPreferences pref = await SharedPreferences.getInstance();
-    pref.setString('dilakukanPemeriksaanMalaria', input);
+    pref.setString('pdilakukanPemeriksaanMalaria', input);
   }
 
   static readDilakukanPemeriksaanMalaria() async {
     final SharedPreferences pref = await SharedPreferences.getInstance();
-    return pref.getString('dilakukanPemeriksaanMalaria') ?? '';
+    return pref.getString('pdilakukanPemeriksaanMalaria') ?? '';
   }
 
   static saveDilakukanPemeriksaanTBC(String input) async {
     final SharedPreferences pref = await SharedPreferences.getInstance();
-    pref.setString('dilakukanPemeriksaanTBC', input);
+    pref.setString('pdilakukanPemeriksaanTBC', input);
   }
 
   static readDilakukanPemeriksaanTBC() async {
     final SharedPreferences pref = await SharedPreferences.getInstance();
-    return pref.getString('dilakukanPemeriksaanTBC') ?? '';
+    return pref.getString('pdilakukanPemeriksaanTBC') ?? '';
   }
 
   static saveUSG(String input) async {
     final SharedPreferences pref = await SharedPreferences.getInstance();
-    pref.setString('uSG', input);
+    pref.setString('puSG', input);
   }
 
   static readUSG() async {
     final SharedPreferences pref = await SharedPreferences.getInstance();
-    return pref.getString('uSG') ?? '';
+    return pref.getString('puSG') ?? '';
   }
 
   static saveDiagnosa(String input) async {
     final SharedPreferences pref = await SharedPreferences.getInstance();
-    pref.setString('diagnosa', input);
+    pref.setString('pdiagnosa', input);
   }
 
   static readDiagnosa() async {
     final SharedPreferences pref = await SharedPreferences.getInstance();
-    return pref.getString('diagnosa') ?? '';
+    return pref.getString('pdiagnosa') ?? '';
   }
 
   static saveFaktorRisikoPreeklampsia(String input) async {
     final SharedPreferences pref = await SharedPreferences.getInstance();
-    pref.setString('faktorRisikoPreeklampsia', input);
+    pref.setString('pfaktorRisikoPreeklampsia', input);
   }
 
   static readFaktorRisikoPreeklampsia() async {
     final SharedPreferences pref = await SharedPreferences.getInstance();
-    return pref.getString('faktorRisikoPreeklampsia') ?? '';
+    return pref.getString('pfaktorRisikoPreeklampsia') ?? '';
   }
 
   static saveFaktorRisikoKehamilan(String input) async {
     final SharedPreferences pref = await SharedPreferences.getInstance();
-    pref.setString('faktorRisikoKehamilan', input);
+    pref.setString('pfaktorRisikoKehamilan', input);
   }
 
   static readFaktorRisikoKehamilan() async {
     final SharedPreferences pref = await SharedPreferences.getInstance();
-    return pref.getString('faktorRisikoKehamilan') ?? '';
+    return pref.getString('pfaktorRisikoKehamilan') ?? '';
   }
 
   static saveKunjunganUlang(String input) async {
     final SharedPreferences pref = await SharedPreferences.getInstance();
-    pref.setString('kunjunganUlang', input);
+    pref.setString('pkunjunganUlang', input);
   }
 
   static readKunjunganUlang() async {
     final SharedPreferences pref = await SharedPreferences.getInstance();
-    return pref.getString('kunjunganUlang') ?? '';
+    return pref.getString('pkunjunganUlang') ?? '';
   }
 
   static saveKesimpulan(String input) async {
     final SharedPreferences pref = await SharedPreferences.getInstance();
-    pref.setString('kesimpulan', input);
+    pref.setString('pkesimpulan', input);
   }
 
   static readKesimpulan() async {
     final SharedPreferences pref = await SharedPreferences.getInstance();
-    return pref.getString('kesimpulan') ?? '';
+    return pref.getString('pkesimpulan') ?? '';
   }
 
   static clearAll() async {

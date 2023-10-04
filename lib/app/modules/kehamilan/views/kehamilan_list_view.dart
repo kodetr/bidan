@@ -53,23 +53,12 @@ class KehamilanListView extends GetView<KehamilanListController> {
                       itemCount: controller.all.length,
                       itemBuilder: (context, index) {
                         Kehamilan k = controller.all[index];
-                        return ResultKehamilan(
+                        return ResultListKehamilan(
+                          no: index + 1,
                           hariPertamaHaidTerakhir: k.hariPertamaHaidTerakhir,
                           hariPerkiraanLahir: k.hariPerkiraanLahir,
-                          riwayatKomplikasiKehamilandanPersalinanSebelumnya: k
-                              .riwayatKomplikasiKehamilandanPersalinanSebelumnya,
-                          riwayatPenyakit: k.riwayatPenyakit,
-                          riwayatPenyakitKeluarga: k.riwayatPenyakitKeluarga,
-                          riwayatPerilakuBerisiko: k.riwayatPerilakuBerisiko,
-                          bbSebelumHamil: k.bbSebelumHamil,
-                          TB: k.tB,
-                          IMT: k.iMT,
-                          Kehamilan: k.kehamilan,
-                          persalinan: k.persalinan,
-                          keguguran: k.keguguran,
-                          anakHidup: k.anakHidup,
                           onTap: () {
-                            showOptionDialog(context);
+                            showOptionDialog(context, k.idKehamilan);
                           },
                         );
                       },
@@ -79,7 +68,7 @@ class KehamilanListView extends GetView<KehamilanListController> {
         });
   }
 
-  showOptionDialog(BuildContext context) {
+  showOptionDialog(BuildContext context, int? idKehamilan) {
     Widget optionOne = SimpleDialogOption(
       child: const Text('Ubah'),
       onPressed: () {
@@ -88,7 +77,8 @@ class KehamilanListView extends GetView<KehamilanListController> {
     );
     Widget optionTwo = SimpleDialogOption(
       child: const Text('Hapus'),
-      onPressed: () {
+      onPressed: () async {
+        controller.delete(idKehamilan!);
         Navigator.of(context).pop();
       },
     );

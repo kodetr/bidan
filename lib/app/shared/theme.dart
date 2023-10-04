@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
@@ -48,3 +50,11 @@ FontWeight semiBold = FontWeight.w600;
 FontWeight bold = FontWeight.w700;
 FontWeight extraBold = FontWeight.w800;
 FontWeight black = FontWeight.w900;
+
+Color getRandomColor() {
+  final Random random = Random();
+  final int r = random.nextInt(256);
+  final int g = random.nextInt(256);
+  final int b = random.nextInt(256);
+  return Color.fromARGB(255, r, g, b);
+}

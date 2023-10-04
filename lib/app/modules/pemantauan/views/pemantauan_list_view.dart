@@ -1,3 +1,4 @@
+import 'package:bidan/app/data/models/formulir_pemantauan.dart';
 import 'package:bidan/app/data/models/kehamilan.dart';
 import 'package:bidan/app/modules/pemantauan/controllers/pemantauan_list_controller.dart';
 import 'package:bidan/app/routes/app_pages.dart';
@@ -40,46 +41,36 @@ class PemantauanListView extends GetView<PemantauanListController> {
             );
           }
           return Container(
-              // margin:
-              //     const EdgeInsets.only(left: 25, right: 25, bottom: 10, top: 10),
-              // child: Obx(
-              //   () => (controller.all.isEmpty)
-              //       ? const Center(
-              //           child: Text("Tidak ada data"),
-              //         )
-              //       : ListView.builder(
-              //           scrollDirection: Axis.vertical,
-              //           shrinkWrap: true,
-              //           itemCount: controller.all.length,
-              //           itemBuilder: (context, index) {
-              //             Kehamilan k = controller.all[index];
-              //             return ResultKehamilan(
-              //               hariPertamaHaidTerakhir: k.hariPertamaHaidTerakhir,
-              //               hariPerkiraanLahir: k.hariPerkiraanLahir,
-              //               riwayatKomplikasiKehamilandanPersalinanSebelumnya: k
-              //                   .riwayatKomplikasiKehamilandanPersalinanSebelumnya,
-              //               riwayatPenyakit: k.riwayatPenyakit,
-              //               riwayatPenyakitKeluarga: k.riwayatPenyakitKeluarga,
-              //               riwayatPerilakuBerisiko: k.riwayatPerilakuBerisiko,
-              //               bbSebelumHamil: k.bbSebelumHamil,
-              //               TB: k.tB,
-              //               IMT: k.iMT,
-              //               Kehamilan: k.kehamilan,
-              //               persalinan: k.persalinan,
-              //               keguguran: k.keguguran,
-              //               anakHidup: k.anakHidup,
-              //               onTap: () {
-              //                 showOptionDialog(context);
-              //               },
-              //             );
-              //           },
-              //         ),
-              // ),
-              );
+            margin:
+                const EdgeInsets.only(bottom: 10, top: 10, left: 10, right: 10),
+            child: Obx(
+              () => (controller.all.isEmpty)
+                  ? const Center(
+                      child: Text("Tidak ada data"),
+                    )
+                  : GridView.builder(
+                      gridDelegate:
+                          const SliverGridDelegateWithFixedCrossAxisCount(
+                              crossAxisCount: 3),
+                      scrollDirection: Axis.vertical,
+                      shrinkWrap: true,
+                      itemCount: controller.all.length,
+                      itemBuilder: (context, index) {
+                        FormulirPemantauan f = controller.all[index];
+                        return ResultListPemantauan(
+                          kunjungan: f.kunjungan,
+                          onTap: () {
+                            showOptionDialog(context, f.idPemantauan);
+                          },
+                        );
+                      },
+                    ),
+            ),
+          );
         });
   }
 
-  showOptionDialog(BuildContext context) {
+  showOptionDialog(BuildContext context, int? idPemantauan) {
     Widget optionOne = SimpleDialogOption(
       child: const Text('Ubah'),
       onPressed: () {
@@ -90,6 +81,7 @@ class PemantauanListView extends GetView<PemantauanListController> {
       child: const Text('Hapus'),
       onPressed: () {
         Navigator.of(context).pop();
+        controller.delete(idPemantauan!);
       },
     );
 

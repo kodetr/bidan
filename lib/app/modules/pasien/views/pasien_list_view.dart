@@ -78,7 +78,7 @@ class PasienListView extends GetView<PasienListController> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'Data Pasien',
+                  'List Pasien',
                   style: blackTextStyle.copyWith(
                     fontSize: 16,
                     fontWeight: semiBold,
