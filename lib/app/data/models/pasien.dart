@@ -1,3 +1,5 @@
+import 'dart:typed_data';
+
 class Pasien {
   int? nomorRekamMedis;
   String? nomorKartuKeluarga;
@@ -15,6 +17,7 @@ class Pasien {
   String? noHPWASuami;
   String? golonganDarah;
   String? rhesus;
+  Uint8List? image;
 
   Pasien({
     this.nomorRekamMedis,
@@ -33,6 +36,7 @@ class Pasien {
     this.noHPWASuami,
     this.golonganDarah,
     this.rhesus,
+    this.image,
   });
 
   Pasien.fromJson(Map<String, dynamic> json) {
@@ -52,6 +56,7 @@ class Pasien {
     noHPWASuami = json['noHPWASuami'];
     golonganDarah = json['golonganDarah'];
     rhesus = json['rhesus'];
+    image = json['image'];
   }
 
   Map<String, dynamic> toJson() {
@@ -72,6 +77,7 @@ class Pasien {
     data['noHPWASuami'] = noHPWASuami;
     data['golonganDarah'] = golonganDarah;
     data['rhesus'] = rhesus;
+    data['image'] = image;
     return data;
   }
 

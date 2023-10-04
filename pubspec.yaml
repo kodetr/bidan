@@ -15,6 +15,7 @@ dependencies:
   get: ^4.6.5
   sqflite: ^2.0.2
   path_provider: ^2.0.9
+  image_picker: ^0.8.4
   cupertino_icons: ^1.0.2
 
 dev_dependencies:

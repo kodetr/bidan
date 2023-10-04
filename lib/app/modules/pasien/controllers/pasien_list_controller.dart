@@ -2,6 +2,7 @@ import 'package:bidan/app/data/db/db_manager.dart';
 import 'package:bidan/app/data/models/pasien.dart';
 import 'package:flutter/widgets.dart';
 import 'package:get/get.dart';
+import 'package:image_picker/image_picker.dart';
 import 'package:sqflite/sqflite.dart';
 
 class PasienListController extends GetxController {
@@ -65,6 +66,29 @@ class PasienListController extends GetxController {
       searchResults.clear();
       searchResults.refresh();
     }
+  }
+
+// masih belum bisa load image
+  Future<void> updateImage(int id) async {
+    final Database db = await database.db;
+
+    final pickedFile = await showImagePickerDialog();
+    if (pickedFile != null) {
+      final imageBytes = await pickedFile.readAsBytes();
+      await db.update(
+        'tbl_pasien',
+        {'image': imageBytes},
+        where: 'nomorRekamMedis = ?',
+        whereArgs: [id],
+      );
+    }
+    await searchItems('');
+  }
+
+  Future<PickedFile?> showImagePickerDialog() async {
+    final picker = ImagePicker();
+    final pickedFile = await picker.getImage(source: ImageSource.camera);
+    return pickedFile;
   }
 
   @override

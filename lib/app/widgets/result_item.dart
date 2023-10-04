@@ -1,5 +1,8 @@
+import 'dart:typed_data';
+
 import 'package:bidan/app/shared/theme.dart';
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 
 class ResultItem extends StatelessWidget {
   final String imageUrl;
@@ -73,14 +76,14 @@ class ResultItem extends StatelessWidget {
 }
 
 class ResultItemFormPemantauan extends StatelessWidget {
-  final String imageUrl;
+  final ImageProvider widgetImage;
   final String name;
   final String phone;
   final VoidCallback? onTap;
 
   const ResultItemFormPemantauan({
     super.key,
-    required this.imageUrl,
+    required this.widgetImage,
     required this.name,
     required this.phone,
     this.onTap,
@@ -111,13 +114,8 @@ class ResultItemFormPemantauan extends StatelessWidget {
               width: 70,
               height: 70,
               decoration: BoxDecoration(
-                shape: BoxShape.circle,
-                image: DecorationImage(
-                  image: AssetImage(
-                    imageUrl,
-                  ),
-                ),
-              ),
+                  shape: BoxShape.circle,
+                  image: DecorationImage(image: widgetImage)),
             ),
             const SizedBox(
               height: 13,

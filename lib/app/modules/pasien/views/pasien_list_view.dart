@@ -1,3 +1,5 @@
+import 'dart:typed_data';
+
 import 'package:bidan/app/data/models/pasien.dart';
 import 'package:bidan/app/modules/pasien/controllers/pasien_list_controller.dart';
 import 'package:bidan/app/routes/app_pages.dart';
@@ -47,11 +49,6 @@ class PasienListView extends GetView<PasienListController> {
             title: 'Cari Nama / No Ponsel ...',
             isShowTitle: false,
             onChanged: (value) async {
-              // controller
-              //     .searchItems(controller.searchControl.text)
-              //     .then((results) {
-              //   controller.searchResults.value = results;
-              // });
               controller.searchItems(controller.searchControl.text);
             },
           ),
@@ -98,18 +95,21 @@ class PasienListView extends GetView<PasienListController> {
                       : GridView.builder(
                           gridDelegate:
                               const SliverGridDelegateWithFixedCrossAxisCount(
-                                  mainAxisSpacing: 17,
-                                  crossAxisSpacing: 17,
-                                  crossAxisCount: 2),
+                            mainAxisSpacing: 17,
+                            crossAxisSpacing: 17,
+                            crossAxisCount: 2,
+                          ),
                           scrollDirection: Axis.vertical,
                           shrinkWrap: true,
-                          // itemCount: controller.all.length,
                           itemCount: controller.searchResults.length,
                           itemBuilder: (context, index) {
-                            // Pasien pasien = controller.all[index];
                             Pasien pasien = controller.searchResults[index];
                             return ResultItemFormPemantauan(
-                              imageUrl: 'assets/img_friend1.png',
+                              widgetImage: pasien.image != null
+                                  ? MemoryImage(pasien.image!)
+                                  : const AssetImage('assets/profile.png')
+                                      as ImageProvider,
+                              // imageUrl: pasien.image!,
                               name: '${pasien.namaIbu}',
                               phone: '${pasien.noHPNoWa}',
                               onTap: () {
@@ -158,6 +158,12 @@ class PasienListView extends GetView<PasienListController> {
                   ),
                 ),
                 const Spacer(),
+                IconButton(
+                  onPressed: () {
+                    controller.updateImage(pasien.nomorRekamMedis!);
+                  },
+                  icon: const Icon(Icons.image, size: 20),
+                ),
                 IconButton(
                   onPressed: () {},
                   icon: const Icon(Icons.edit, size: 20),
