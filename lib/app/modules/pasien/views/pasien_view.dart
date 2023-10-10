@@ -10,9 +10,10 @@ import 'package:get/get.dart';
 class PasienView extends GetView<PasienController> {
   @override
   Widget build(BuildContext context) {
+    controller.loadData();
     return Scaffold(
       appBar: AppBar(
-        title: const Text('INPUT PASIEN'),
+        title: Text(Get.arguments != null ? 'UBAH PASIEN' : 'INPUT PASIEN'),
         leading: IconButton(
           onPressed: () {
             Get.toNamed(Routes.PASIENLIST);
@@ -474,11 +475,13 @@ class PasienView extends GetView<PasienController> {
                     Obx(
                       () => CustomFillButton(
                         title: controller.isLoading.isFalse
-                            ? "Simpan"
+                            ? Get.arguments != null
+                                ? "Ubah"
+                                : "Simpan"
                             : "Tunggu...",
                         onPressed: () async {
                           if (controller.isLoading.isFalse) {
-                            controller.add(context);
+                            controller.save(context);
                           }
                         },
                       ),

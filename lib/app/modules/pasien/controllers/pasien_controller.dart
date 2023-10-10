@@ -1,6 +1,7 @@
 import 'package:bidan/app/data/db/db_manager.dart';
 import 'package:bidan/app/data/models/kecamatan.dart';
 import 'package:bidan/app/data/models/desa.dart';
+import 'package:bidan/app/data/models/pasien.dart';
 import 'package:bidan/app/modules/pasien/controllers/pasien_list_controller.dart';
 import 'package:bidan/app/shared/pref_pasien.dart';
 import 'package:bidan/app/shared/randomid.dart';
@@ -11,6 +12,7 @@ import 'package:sqflite/sqflite.dart';
 
 class PasienController extends GetxController {
   final PasienListController pasienListC = Get.find();
+
   DatabaseManager database = DatabaseManager.instance;
 
   RxBool isLoading = false.obs;
@@ -46,6 +48,7 @@ class PasienController extends GetxController {
     loadData();
     getAllKecamatan();
     getAllDesa();
+
     super.onInit();
   }
 
@@ -86,6 +89,28 @@ class PasienController extends GetxController {
     gologanDarah.value = golDarah;
     selectRadioRhesus.value = rh;
     selectRadioBPJS.value = sPJS;
+
+    if (Get.arguments != null) {
+      Pasien pasien = Get.arguments;
+      nomorRekamMedisController.text = pasien.nomorRekamMedis.toString();
+      nomorKartuKeluargaControl.text = pasien.nomorKartuKeluarga.toString();
+      nomorKTPNIKControl.text = pasien.nomorKTPNIK.toString();
+      namaIbuControl.text = pasien.namaIbu.toString();
+      noHPNoWaControl.text = pasien.noHPNoWa.toString();
+      domisiliControl.text = pasien.domisili.toString();
+      provinsiControl.text = pasien.provinsi.toString();
+      kabupatenControl.text = pasien.kabupaten.toString();
+      alamatControl.text = pasien.alamat.toString();
+      bpjsControl.text = pasien.bPJS.toString();
+      namaSuamiControl.text = pasien.namaSuami.toString();
+      noHPWASuamiControl.text = pasien.noHPWASuami.toString();
+
+      desa.value = pasien.desa.toString();
+      kecamatan.value = pasien.kecamatan.toString();
+      gologanDarah.value = pasien.golonganDarah.toString();
+      selectRadioRhesus.value = pasien.rhesus.toString();
+      selectRadioBPJS.value = pasien.bPJS.toString().isEmpty ? 'Tidak' : 'Ya';
+    }
   }
 
   onClickRadioRhesus(value) {
@@ -104,7 +129,7 @@ class PasienController extends GetxController {
     desa.value = value;
   }
 
-  add(BuildContext context) async {
+  save(BuildContext context) async {
     if (nomorRekamMedisController.text.isNotEmpty &&
         nomorKartuKeluargaControl.text.isNotEmpty &&
         nomorKTPNIKControl.text.isNotEmpty &&
@@ -122,32 +147,60 @@ class PasienController extends GetxController {
         gologanDarah.value.isNotEmpty) {
       isLoading.value = true;
       Database db = await database.db;
-      await db.insert(
-        'tbl_pasien',
-        {
-          "nomorRekamMedis": nomorRekamMedisController.text,
-          "nomorKartuKeluarga": nomorKartuKeluargaControl.text,
-          "nomorKTPNIK": nomorKTPNIKControl.text,
-          "namaIbu": namaIbuControl.text,
-          "noHPNoWa": noHPNoWaControl.text,
-          "domisili": domisiliControl.text,
-          "provinsi": provinsiControl.text,
-          "desa": desa.value,
-          "kecamatan": kecamatan.value,
-          "kabupaten": kabupatenControl.text,
-          "alamat": alamatControl.text,
-          "bPJS": selectRadioBPJS.value == 'Ya' ? bpjsControl.text : '',
-          "namaSuami": namaSuamiControl.text,
-          "noHPWASuami": noHPWASuamiControl.text,
-          "golonganDarah": gologanDarah.value,
-          "rhesus": selectRadioRhesus.value,
-        },
-        conflictAlgorithm: ConflictAlgorithm.replace,
-      );
+
+      if (Get.arguments != null) {
+        await db.update(
+          'tbl_pasien',
+          {
+            "nomorRekamMedis": nomorRekamMedisController.text,
+            "nomorKartuKeluarga": nomorKartuKeluargaControl.text,
+            "nomorKTPNIK": nomorKTPNIKControl.text,
+            "namaIbu": namaIbuControl.text,
+            "noHPNoWa": noHPNoWaControl.text,
+            "domisili": domisiliControl.text,
+            "provinsi": provinsiControl.text,
+            "desa": desa.value,
+            "kecamatan": kecamatan.value,
+            "kabupaten": kabupatenControl.text,
+            "alamat": alamatControl.text,
+            "bPJS": selectRadioBPJS.value == 'Ya' ? bpjsControl.text : '',
+            "namaSuami": namaSuamiControl.text,
+            "noHPWASuami": noHPWASuamiControl.text,
+            "golonganDarah": gologanDarah.value,
+            "rhesus": selectRadioRhesus.value,
+          },
+          where: 'nomorRekamMedis = ?',
+          whereArgs: [nomorRekamMedisController.text],
+          conflictAlgorithm: ConflictAlgorithm.replace,
+        );
+        CustomSnackBar.showToast(context, "Berhasil diubah");
+      } else {
+        await db.insert(
+          'tbl_pasien',
+          {
+            "nomorRekamMedis": nomorRekamMedisController.text,
+            "nomorKartuKeluarga": nomorKartuKeluargaControl.text,
+            "nomorKTPNIK": nomorKTPNIKControl.text,
+            "namaIbu": namaIbuControl.text,
+            "noHPNoWa": noHPNoWaControl.text,
+            "domisili": domisiliControl.text,
+            "provinsi": provinsiControl.text,
+            "desa": desa.value,
+            "kecamatan": kecamatan.value,
+            "kabupaten": kabupatenControl.text,
+            "alamat": alamatControl.text,
+            "bPJS": selectRadioBPJS.value == 'Ya' ? bpjsControl.text : '',
+            "namaSuami": namaSuamiControl.text,
+            "noHPWASuami": noHPWASuamiControl.text,
+            "golonganDarah": gologanDarah.value,
+            "rhesus": selectRadioRhesus.value,
+          },
+          conflictAlgorithm: ConflictAlgorithm.replace,
+        );
+        CustomSnackBar.showToast(context, "Berhasil disimpan");
+      }
+
       isLoading.value = false;
-
-      CustomSnackBar.showToast(context, "Berhasil disimpan");
-
       clear();
 
       await pasienListC.searchItems('');
@@ -156,6 +209,61 @@ class PasienController extends GetxController {
       CustomSnackBar.showToast(context, "Inputan belum lengkap");
     }
   }
+
+  // updateData(BuildContext context) async {
+  //   if (nomorRekamMedisController.text.isNotEmpty &&
+  //       nomorKartuKeluargaControl.text.isNotEmpty &&
+  //       nomorKTPNIKControl.text.isNotEmpty &&
+  //       namaIbuControl.text.isNotEmpty &&
+  //       noHPNoWaControl.text.isNotEmpty &&
+  //       domisiliControl.text.isNotEmpty &&
+  //       provinsiControl.text.isNotEmpty &&
+  //       desa.value.isNotEmpty &&
+  //       kecamatan.value.isNotEmpty &&
+  //       kabupatenControl.text.isNotEmpty &&
+  //       alamatControl.text.isNotEmpty &&
+  //       selectRadioBPJS.value.isNotEmpty &&
+  //       namaSuamiControl.text.isNotEmpty &&
+  //       noHPWASuamiControl.text.isNotEmpty &&
+  //       gologanDarah.value.isNotEmpty) {
+  //     isLoading.value = true;
+  //     Database db = await database.db;
+  //     await db.update(
+  //       'tbl_pasien',
+  //       {
+  //         "nomorRekamMedis": nomorRekamMedisController.text,
+  //         "nomorKartuKeluarga": nomorKartuKeluargaControl.text,
+  //         "nomorKTPNIK": nomorKTPNIKControl.text,
+  //         "namaIbu": namaIbuControl.text,
+  //         "noHPNoWa": noHPNoWaControl.text,
+  //         "domisili": domisiliControl.text,
+  //         "provinsi": provinsiControl.text,
+  //         "desa": desa.value,
+  //         "kecamatan": kecamatan.value,
+  //         "kabupaten": kabupatenControl.text,
+  //         "alamat": alamatControl.text,
+  //         "bPJS": selectRadioBPJS.value == 'Ya' ? bpjsControl.text : '',
+  //         "namaSuami": namaSuamiControl.text,
+  //         "noHPWASuami": noHPWASuamiControl.text,
+  //         "golonganDarah": gologanDarah.value,
+  //         "rhesus": selectRadioRhesus.value,
+  //       },
+  //       where: 'nomorRekamMedis = ?',
+  //       whereArgs: [nomorRekamMedisController.text],
+  //       conflictAlgorithm: ConflictAlgorithm.replace,
+  //     );
+  //     isLoading.value = false;
+
+  //     CustomSnackBar.showToast(context, "Berhasil diubah");
+
+  //     clear();
+
+  //     await pasienListC.searchItems('');
+  //     Get.back();
+  //   } else {
+  //     CustomSnackBar.showToast(context, "Inputan belum lengkap");
+  //   }
+  // }
 
   Future<void> getAllKecamatan() async {
     Database db = await database.db;

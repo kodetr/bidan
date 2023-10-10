@@ -1,5 +1,5 @@
-import 'dart:typed_data';
-
+import 'package:bidan/app/modules/pasien/controllers/pasien_controller.dart';
+import 'package:bidan/app/shared/snackbar.dart';
 import 'package:bidan/app/data/models/pasien.dart';
 import 'package:bidan/app/modules/pasien/controllers/pasien_list_controller.dart';
 import 'package:bidan/app/routes/app_pages.dart';
@@ -165,7 +165,9 @@ class PasienListView extends GetView<PasienListController> {
                   icon: const Icon(Icons.image, size: 20),
                 ),
                 IconButton(
-                  onPressed: () {},
+                  onPressed: () {
+                    Get.toNamed(Routes.PASIEN, arguments: pasien);
+                  },
                   icon: const Icon(Icons.edit, size: 20),
                 ),
                 IconButton(
@@ -204,8 +206,10 @@ class PasienListView extends GetView<PasienListController> {
                   iconUrl: 'assets/ic_reward.png',
                   title: 'Persalinan',
                   onTap: () async {
-                    Get.toNamed(Routes.PERSALINAN);
-                    await PrefPasien.saveIDPasien(pasien.nomorRekamMedis!);
+                    CustomSnackBar.showToast(
+                        context, "Masih dalam pengembangan");
+                    // Get.toNamed(Routes.PERSALINAN);
+                    // await PrefPasien.saveIDPasien(pasien.nomorRekamMedis!);
                   },
                 ),
               ],
