@@ -109,18 +109,18 @@ class PasienListView extends GetView<PasienListController> {
                                   ? MemoryImage(pasien.image!)
                                   : const AssetImage('assets/profile.png')
                                       as ImageProvider,
-                              // imageUrl: pasien.image!,
                               name: '${pasien.namaIbu}',
                               phone: '${pasien.noHPNoWa}',
                               onTap: () {
                                 showDialog(
-                                    context: context,
-                                    builder: (context) {
-                                      return dialogOption(
-                                        context,
-                                        pasien,
-                                      );
-                                    });
+                                  context: context,
+                                  builder: (context) {
+                                    return dialogOption(
+                                      context,
+                                      pasien,
+                                    );
+                                  },
+                                );
                               },
                             );
                           },

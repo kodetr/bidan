@@ -94,8 +94,8 @@ class ResultItemFormPemantauan extends StatelessWidget {
     return GestureDetector(
       onTap: onTap,
       child: Container(
-        width: 155,
-        height: 172,
+        width: MediaQuery.of(context).size.width,
+        height: MediaQuery.of(context).size.height,
         padding: const EdgeInsets.symmetric(
           horizontal: 14,
           vertical: 14,
@@ -110,6 +110,9 @@ class ResultItemFormPemantauan extends StatelessWidget {
         ),
         child: Column(
           children: [
+            const SizedBox(
+              height: 5,
+            ),
             Container(
               width: 70,
               height: 70,

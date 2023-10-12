@@ -1,8 +1,9 @@
 import 'package:bidan/app/data/models/formulir_pemantauan.dart';
-import 'package:bidan/app/data/models/kehamilan.dart';
+import 'package:bidan/app/data/models/pasien.dart';
 import 'package:bidan/app/modules/pemantauan/controllers/pemantauan_list_controller.dart';
 import 'package:bidan/app/routes/app_pages.dart';
 import 'package:bidan/app/shared/theme.dart';
+import 'package:bidan/app/widgets/forms.dart';
 import 'package:bidan/app/widgets/result_item.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -21,7 +22,16 @@ class PemantauanListView extends GetView<PemantauanListController> {
         ),
         floatingActionButton: FloatingActionButton(
           onPressed: () {
-            Get.toNamed(Routes.PEMANTAUAN);
+            // Get.toNamed(Routes.PEMANTAUAN);
+            showDialog(
+              context: context,
+              barrierDismissible: false,
+              builder: (context) {
+                return dialogOption(
+                  context,
+                );
+              },
+            );
           },
           backgroundColor: purpleColor,
           child: const Icon(Icons.add),
@@ -98,6 +108,84 @@ class PemantauanListView extends GetView<PemantauanListController> {
       builder: (BuildContext context) {
         return dialog;
       },
+    );
+  }
+
+  dialogOption(BuildContext context) {
+    return AlertDialog(
+      backgroundColor: Colors.transparent,
+      insetPadding: EdgeInsets.zero,
+      alignment: Alignment.bottomCenter,
+      content: Container(
+        padding: const EdgeInsets.all(30),
+        height: MediaQuery.of(context).size.height,
+        width: MediaQuery.of(context).size.width,
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(40),
+          color: lightBackgroundColor,
+        ),
+        child: SingleChildScrollView(
+          scrollDirection: Axis.vertical,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Text(
+                'Data Pasien',
+                style: blackTextStyle.copyWith(
+                  fontSize: 16,
+                  fontWeight: semiBold,
+                ),
+              ),
+              const SizedBox(
+                height: 20,
+              ),
+              CustomFormField(
+                // controller: controller.searchControl,
+                title: 'Cari Nama / No Ponsel ...',
+                isShowTitle: false,
+                onChanged: (value) async {
+                  controller.pasienListC
+                      .searchItems(controller.pasienListC.searchControl.text);
+                },
+              ),
+              const SizedBox(
+                height: 20,
+              ),
+              Obx(
+                () => (controller.pasienListC.searchResults.isEmpty)
+                    ? const Center(
+                        child: Text("Tidak ada data"),
+                      )
+                    : GridView.builder(
+                        gridDelegate:
+                            const SliverGridDelegateWithFixedCrossAxisCount(
+                          mainAxisSpacing: 17,
+                          crossAxisSpacing: 17,
+                          crossAxisCount: 2,
+                          childAspectRatio: 1 / 1.2,
+                        ),
+                        scrollDirection: Axis.vertical,
+                        shrinkWrap: true,
+                        itemCount: controller.pasienListC.searchResults.length,
+                        itemBuilder: (context, index) {
+                          Pasien pasien =
+                              controller.pasienListC.searchResults[index];
+                          return ResultItemFormPemantauan(
+                            widgetImage: pasien.image != null
+                                ? MemoryImage(pasien.image!)
+                                : const AssetImage('assets/profile.png')
+                                    as ImageProvider,
+                            name: '${pasien.namaIbu}',
+                            phone: '${pasien.noHPNoWa}',
+                            onTap: () {},
+                          );
+                        },
+                      ),
+              ),
+            ],
+          ),
+        ),
+      ),
     );
   }
 }
