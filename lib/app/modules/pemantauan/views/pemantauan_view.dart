@@ -4,6 +4,7 @@ import 'package:bidan/app/shared/pref_formulir_pemantauan.dart';
 import 'package:bidan/app/shared/theme.dart';
 import 'package:bidan/app/widgets/buttons.dart';
 import 'package:bidan/app/widgets/forms.dart';
+import 'package:bidan/app/widgets/timelane.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
@@ -11,6 +12,7 @@ import 'package:intl/intl.dart';
 class PemantauanView extends GetView<PemantauanController> {
   @override
   Widget build(BuildContext context) {
+    controller.loadData();
     return Scaffold(
       appBar: AppBar(
         title: const Text('INPUT PEMANTAUAN'),
@@ -32,6 +34,19 @@ class PemantauanView extends GetView<PemantauanController> {
             children: [
               const SizedBox(
                 height: 20,
+              ),
+              Row(
+                children: [
+                  Timeline(no: '1', title: 'Dasar', color: purpleColor),
+                  Divider(),
+                  Timeline(no: '2', title: 'Antropometri', color: greyColor),
+                  Timeline(no: '3', title: 'Vital', color: greyColor),
+                  Timeline(no: '4', title: 'Kehamilan', color: greyColor),
+                  Timeline(no: '5', title: 'Kesampilan', color: greyColor),
+                ],
+              ),
+              const SizedBox(
+                height: 30,
               ),
               Container(
                 padding: const EdgeInsets.all(22),
@@ -345,6 +360,7 @@ class PemantauanView extends GetView<PemantauanController> {
                         isDense: true,
                         isExpanded: true,
                         items: [
+                          'Normal',
                           'Konjungtiva',
                           'Sklera',
                           'Kulit',
@@ -355,7 +371,7 @@ class PemantauanView extends GetView<PemantauanController> {
                           'Paru',
                           'Tungkai Atas',
                           'Tungkai Bawah',
-                          'Apakah Kaki bengkak',
+                          'Kaki bengkak',
                         ].map((value) {
                           return DropdownMenuItem(
                             value: value,

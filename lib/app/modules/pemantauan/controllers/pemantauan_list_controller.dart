@@ -1,16 +1,15 @@
 import 'package:bidan/app/data/db/db_manager.dart';
 import 'package:bidan/app/data/models/formulir_pemantauan.dart';
-import 'package:bidan/app/data/models/pasien.dart';
-import 'package:bidan/app/modules/pasien/controllers/pasien_list_controller.dart';
+import 'package:bidan/app/data/models/kehamilan.dart';
 import 'package:bidan/app/shared/pref_pasien.dart';
 import 'package:get/get.dart';
 import 'package:sqflite/sqflite.dart';
 
 class PemantauanListController extends GetxController {
-  final PasienListController pasienListC = Get.find();
+  DatabaseManager database = DatabaseManager.instance;
 
   RxList all = <FormulirPemantauan>[].obs;
-  DatabaseManager database = DatabaseManager.instance;
+  RxList allKehamilan = <Kehamilan>[].obs;
 
   Future<void> getAll() async {
     Database db = await database.db;
@@ -23,6 +22,20 @@ class PemantauanListController extends GetxController {
     } else {
       all.clear();
       all.refresh();
+    }
+  }
+
+  Future<void> getAllKehamilan() async {
+    Database db = await database.db;
+    List<Map<String, dynamic>> data = await db.query("tbl_kehamilan",
+        where: 'idPasien=?', whereArgs: [await PrefPasien.readIDPasien()]);
+
+    if (data.isNotEmpty) {
+      allKehamilan(Kehamilan.toJsonList(data));
+      allKehamilan.refresh();
+    } else {
+      allKehamilan.clear();
+      allKehamilan.refresh();
     }
   }
 

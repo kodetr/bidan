@@ -1,4 +1,6 @@
 import 'package:bidan/app/modules/pasien/controllers/pasien_controller.dart';
+import 'package:bidan/app/shared/pref_formulir_pemantauan.dart';
+import 'package:bidan/app/shared/pref_kehamilan.dart';
 import 'package:bidan/app/shared/snackbar.dart';
 import 'package:bidan/app/data/models/pasien.dart';
 import 'package:bidan/app/modules/pasien/controllers/pasien_list_controller.dart';
@@ -78,7 +80,7 @@ class PasienListView extends GetView<PasienListController> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'List Pasien',
+                  'Data Pasien',
                   style: blackTextStyle.copyWith(
                     fontSize: 16,
                     fontWeight: semiBold,
@@ -197,7 +199,6 @@ class PasienListView extends GetView<PasienListController> {
                   iconUrl: 'assets/ic_reward.png',
                   title: 'Pemantauan',
                   onTap: () async {
-                    // Get.toNamed(Routes.PEMANTAUAN, arguments: pasien);
                     Get.toNamed(Routes.PEMANTAUANLIST);
                     await PrefPasien.saveIDPasien(pasien.nomorRekamMedis!);
                   },
@@ -208,6 +209,7 @@ class PasienListView extends GetView<PasienListController> {
                   onTap: () async {
                     CustomSnackBar.showToast(
                         context, "Masih dalam pengembangan");
+
                     // Get.toNamed(Routes.PERSALINAN);
                     // await PrefPasien.saveIDPasien(pasien.nomorRekamMedis!);
                   },

@@ -1,4 +1,5 @@
 import 'package:bidan/app/data/db/db_manager.dart';
+import 'package:bidan/app/data/models/kehamilan.dart';
 import 'package:bidan/app/modules/pemantauan/controllers/pemantauan_list_controller.dart';
 import 'package:bidan/app/shared/pref_formulir_pemantauan.dart';
 import 'package:bidan/app/shared/pref_pasien.dart';
@@ -70,12 +71,10 @@ class PemantauanController extends GetxController {
   }
 
   Future<void> loadData() async {
-    // Pasien pasein = Get.arguments;
-
     // var idIbu = await PrefFormulirPemantauan.readIDIbu();
     // var namaIbu = await PrefFormulirPemantauan.readNamaIbu();
-    var hPHT = await PrefFormulirPemantauan.readHPHT();
-    var hPL = await PrefFormulirPemantauan.readHPL();
+    // var hPHT = await PrefFormulirPemantauan.readHPHT();
+    // var hPL = await PrefFormulirPemantauan.readHPL();
     var usiaKehamilan = await PrefFormulirPemantauan.readUsiaKehamilan();
     var trimester = await PrefFormulirPemantauan.readTrimester();
     var kun = await PrefFormulirPemantauan.readKunjungan();
@@ -124,15 +123,14 @@ class PemantauanController extends GetxController {
     var kunjunganUlang = await PrefFormulirPemantauan.readKunjunganUlang();
     var kesimpulan = await PrefFormulirPemantauan.readKesimpulan();
 
-//      Belum Dikerjakan
-//     -----------------------------------
-    // idIbuController.text = SH.nomorRekamMedis.toString();
-    // namaIbuController.text = pasein.namaIbu.toString();
+    // idPasienController.text = PrefFormulirPemantauan.readIDPasien().toString();
+    // namaIbuController.text = PrefFormulirPemantauan.readNamaIbu().toString();
+    // hPHTController.text = kehamilan.hariPertamaHaidTerakhir!;
+    // hPLController.text = kehamilan.hariPerkiraanLahir!;
 
-    hPHTController.text = hPHT;
-    hPLController.text = hPL;
     usiaKehamilanController.text = usiaKehamilan;
     trimesterController.text = trimester;
+
     kunjungan.value = kun;
     tanggalANCController.text = tanggalANC;
     if (diperiksaOleh.value == 'Lainnya') {
@@ -272,6 +270,7 @@ class PemantauanController extends GetxController {
   }
 
   Future<void> getDataPasiendanKehamilan() async {
+    Kehamilan kehamilan = Get.arguments;
     Database db = await database.db;
 
     List<Map<String, dynamic>> resultPasien = await db.query(
@@ -282,8 +281,8 @@ class PemantauanController extends GetxController {
 
     List<Map<String, dynamic>> resultKehamilan = await db.query(
       'tbl_kehamilan',
-      where: 'idPasien=?',
-      whereArgs: [await PrefPasien.readIDPasien()],
+      where: 'idKehamilan=?',
+      whereArgs: [kehamilan.idKehamilan],
     );
 
     for (var element in resultPasien) {

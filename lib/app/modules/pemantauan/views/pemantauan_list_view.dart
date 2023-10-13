@@ -1,9 +1,8 @@
 import 'package:bidan/app/data/models/formulir_pemantauan.dart';
-import 'package:bidan/app/data/models/pasien.dart';
+import 'package:bidan/app/data/models/kehamilan.dart';
 import 'package:bidan/app/modules/pemantauan/controllers/pemantauan_list_controller.dart';
 import 'package:bidan/app/routes/app_pages.dart';
 import 'package:bidan/app/shared/theme.dart';
-import 'package:bidan/app/widgets/forms.dart';
 import 'package:bidan/app/widgets/result_item.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -11,6 +10,7 @@ import 'package:get/get.dart';
 class PemantauanListView extends GetView<PemantauanListController> {
   @override
   Widget build(BuildContext context) {
+    // controller.kehamilanListC.getAll();
     return WillPopScope(
       onWillPop: () async {
         Get.toNamed(Routes.PASIENLIST);
@@ -22,7 +22,6 @@ class PemantauanListView extends GetView<PemantauanListController> {
         ),
         floatingActionButton: FloatingActionButton(
           onPressed: () {
-            // Get.toNamed(Routes.PEMANTAUAN);
             showDialog(
               context: context,
               barrierDismissible: false,
@@ -51,8 +50,7 @@ class PemantauanListView extends GetView<PemantauanListController> {
             );
           }
           return Container(
-            margin:
-                const EdgeInsets.only(bottom: 10, top: 10, left: 10, right: 10),
+            margin: const EdgeInsets.all(10),
             child: Obx(
               () => (controller.all.isEmpty)
                   ? const Center(
@@ -61,7 +59,8 @@ class PemantauanListView extends GetView<PemantauanListController> {
                   : GridView.builder(
                       gridDelegate:
                           const SliverGridDelegateWithFixedCrossAxisCount(
-                              crossAxisCount: 3),
+                        crossAxisCount: 3,
+                      ),
                       scrollDirection: Axis.vertical,
                       shrinkWrap: true,
                       itemCount: controller.all.length,
@@ -127,10 +126,11 @@ class PemantauanListView extends GetView<PemantauanListController> {
         child: SingleChildScrollView(
           scrollDirection: Axis.vertical,
           child: Column(
+            mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               Text(
-                'Data Pasien',
+                'Data Kehamilan',
                 style: blackTextStyle.copyWith(
                   fontSize: 16,
                   fontWeight: semiBold,
@@ -139,49 +139,32 @@ class PemantauanListView extends GetView<PemantauanListController> {
               const SizedBox(
                 height: 20,
               ),
-              CustomFormField(
-                // controller: controller.searchControl,
-                title: 'Cari Nama / No Ponsel ...',
-                isShowTitle: false,
-                onChanged: (value) async {
-                  controller.pasienListC
-                      .searchItems(controller.pasienListC.searchControl.text);
-                },
-              ),
-              const SizedBox(
-                height: 20,
-              ),
-              Obx(
-                () => (controller.pasienListC.searchResults.isEmpty)
-                    ? const Center(
-                        child: Text("Tidak ada data"),
-                      )
-                    : GridView.builder(
-                        gridDelegate:
-                            const SliverGridDelegateWithFixedCrossAxisCount(
-                          mainAxisSpacing: 17,
-                          crossAxisSpacing: 17,
-                          crossAxisCount: 2,
-                          childAspectRatio: 1 / 1.2,
-                        ),
-                        scrollDirection: Axis.vertical,
-                        shrinkWrap: true,
-                        itemCount: controller.pasienListC.searchResults.length,
-                        itemBuilder: (context, index) {
-                          Pasien pasien =
-                              controller.pasienListC.searchResults[index];
-                          return ResultItemFormPemantauan(
-                            widgetImage: pasien.image != null
-                                ? MemoryImage(pasien.image!)
-                                : const AssetImage('assets/profile.png')
-                                    as ImageProvider,
-                            name: '${pasien.namaIbu}',
-                            phone: '${pasien.noHPNoWa}',
-                            onTap: () {},
-                          );
-                        },
-                      ),
-              ),
+              FutureBuilder(
+                  future: controller.getAllKehamilan(),
+                  builder: (context, snapshot) => Obx(
+                        () => (controller.allKehamilan.isEmpty)
+                            ? const Center(
+                                child: Text("Tidak ada data"),
+                              )
+                            : ListView.builder(
+                                scrollDirection: Axis.vertical,
+                                shrinkWrap: true,
+                                itemCount: controller.allKehamilan.length,
+                                itemBuilder: (context, index) {
+                                  Kehamilan k = controller.allKehamilan[index];
+                                  return ResultListKehamilan(
+                                    no: index + 1,
+                                    hariPertamaHaidTerakhir:
+                                        k.hariPertamaHaidTerakhir,
+                                    hariPerkiraanLahir: k.hariPerkiraanLahir,
+                                    onTap: () {
+                                      Get.toNamed(Routes.PEMANTAUAN,
+                                          arguments: k);
+                                    },
+                                  );
+                                },
+                              ),
+                      )),
             ],
           ),
         ),
